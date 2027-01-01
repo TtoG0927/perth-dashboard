@@ -185,7 +185,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
       bad++;
       console.error(e);
     };
-    Promise.all([sky().catch(no), board().catch(no)]).then(() => {
+    const b = board(); b.catch(() => {}); Promise.all([sky(b).catch(no), b.catch(no)]).then(() => {
       busy = false;
       g.disabled = false;
       g.textContent = bad ? "部分失敗" : "更新";
@@ -286,25 +286,13 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     if (!r.ok) throw Error(r.status);
     return r.json();
   });
-  const sky = () => json("https://api.open-meteo.com/v1/forecast?latitude=-31.9523&longitude=115.8613&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&forecast_days=3&timezone=Australia%2FPerth").then((v) => {
-    const d = v.daily;
-    weather2({
-      temp: v.current.temperature_2m,
-      feels: v.current.apparent_temperature,
-      cond: CODE(v.current.weather_code),
-      uv: d.uv_index_max[0],
-      rain: d.precipitation_probability_max[0],
-      at: (/* @__PURE__ */ new Date()).toISOString(),
-      days: d.time.map((t, i) => ({ d: t, hi: d.temperature_2m_max[i], lo: d.temperature_2m_min[i], rain: d.precipitation_probability_max[i] }))
-    });
-  });
-  const board = () => json("data.json?t=" + Date.now()).then((v) => ["news", "asx", "market", "house"].forEach((k) => {
-    try {
-      if (v[k]) on[k](v[k]);
-    } catch (e) {
-      console.error(k, e);
-    }
-  }));
+  const show = (v, at) => { const d = v.daily;
+    weather({ temp: v.current.temperature_2m, feels: v.current.apparent_temperature, cond: CODE(v.current.weather_code), uv: d.uv_index_max[0], rain: d.precipitation_probability_max[0], at: at,
+      days: d.time.map((t, i) => ({ d: t, hi: d.temperature_2m_max[i], lo: d.temperature_2m_min[i], rain: d.precipitation_probability_max[i] })) }); };
+  const live = () => json("https://api.open-meteo.com/v1/forecast?latitude=-31.9523&longitude=115.8613&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&forecast_days=3&timezone=Australia%2FPerth").then((v) => show(v, new Date().toISOString()));
+  const board = () => json("data.json?t=" + Date.now()).then((v) => { ["news", "asx", "market", "house"].forEach((k) => { try { if (v[k]) on[k](v[k]); } catch (e) { console.error(k, e); } }); return v; });
+  // live weather first; if that fails, the copy the scheduled job saved, unless the page already shows something newer
+  const sky = (b) => live().catch((e) => b.then((v) => { const w = v && v.weather; if (!w) throw e; if (!wx || Date.parse(w.at) > Date.parse(wx.at)) show(w.raw, w.at); }));
   let busy = false;
   $("go").addEventListener("click", refresh2);
   refresh2();
