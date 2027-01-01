@@ -1,36 +1,19 @@
 {
  "news": {
   "date": "2026-12-31",
+  "lang": "en",
   "items": [
    {
-    "title": "印控喀什米爾雪崩，至少65人遇難",
-    "text": "一條偏遠村莊被雪掩埋，印度部長公布死亡人數。",
-    "source": "NPR",
-    "url": "https://www.npr.org/sections/world/"
+    "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+    "text": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on…",
+    "source": "BBC",
+    "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
    },
    {
-    "title": "俄烏新年停火生效",
-    "text": "為期48小時，大致維持，但俄方稱仍有違規。",
-    "source": "Anadolu",
-    "url": "https://aa.com.tr/en/russia-ukraine-war/new-years-ceasefire-between-russia-ukraine-goes-into-effect/4176306"
-   },
-   {
-    "title": "美國對精煉銅進口加徵15%關稅",
-    "text": "1月1日起實施，消息推高國際銅價。",
-    "source": "Reuters",
-    "url": "https://sg.news.yahoo.com/latest-news-bulletin-december-31st-170026998.html"
-   },
-   {
-    "title": "傳美國考慮再度攻擊伊朗，油價急升",
-    "text": "《紐約時報》報道後，油價盤中一度升約6%。",
-    "source": "Reuters",
-    "url": "https://sg.news.yahoo.com/latest-news-bulletin-december-31st-110015011.html"
-   },
-   {
-    "title": "土耳其旅遊巴墜崖，23死25傷",
-    "text": "巴士在東部山區從約50米高處墜下。",
-    "source": "Yahoo News",
-    "url": "https://www.yahoo.com/news/world/articles/latest-news-bulletin-december-31st-060032936.html"
+    "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
+    "text": "The vehicle had been travelling to Georgia for new year's celebrations before it plunged 50m down a slope.",
+    "source": "BBC",
+    "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&at_campaign=rss"
    }
   ]
  },
@@ -278,13 +261,13 @@
    }
   ]
  },
- "at": "2027-01-01T18:28+08:00",
+ "at": "2027-01-01T18:35+08:00",
  "weather": {
-  "at": "2027-01-01T10:28:05+00:00",
+  "at": "2027-01-01T10:34:58+00:00",
   "raw": {
    "latitude": -31.95079,
    "longitude": 115.807236,
-   "generationtime_ms": 0.19025802612304688,
+   "generationtime_ms": 0.6744861602783203,
    "utc_offset_seconds": 28800,
    "timezone": "Australia/Perth",
    "timezone_abbreviation": "GMT+8",
@@ -297,10 +280,10 @@
     "weather_code": "wmo code"
    },
    "current": {
-    "time": "2027-01-01T18:15",
+    "time": "2027-01-01T18:30",
     "interval": 900,
-    "temperature_2m": 33.5,
-    "apparent_temperature": 30.5,
+    "temperature_2m": 33.3,
+    "apparent_temperature": 30.3,
     "weather_code": 0
    },
    "daily_units": {
