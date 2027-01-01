@@ -7,8 +7,8 @@ from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 PERTH = ZoneInfo("Australia/Perth")
-FEEDS = [("BBC 中文", "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml"),
-         ("Google 新聞", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=zh-TW&gl=TW&ceid=TW:zh-Hant")]
+FEEDS = [("Google 新聞", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
+         ("BBC 中文", "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml")]
 
 
 def closes(symbol, zone):
