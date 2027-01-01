@@ -1,4 +1,4 @@
-"""Refresh data.json: ASX 200 and S&P 500 closes, and yesterday's world headlines. Each part keeps its old data if its source fails."""
+"""Refresh data.json: ASX 200 and S&P 500 closes, and yesterday's economic news. Each part keeps its old data if its source fails."""
 import json, re, html, sys
 import datetime as dt
 import urllib.request
@@ -7,13 +7,16 @@ from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 PERTH = ZoneInfo("Australia/Perth")
-FEEDS = [("BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"),
-         ("The Guardian", "https://www.theguardian.com/world/rss"),
-         ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
-         ("NPR", "https://feeds.npr.org/1004/rss.xml"),
-         ("ABC News", "https://www.abc.net.au/news/feed/51120/rss.xml"),
-         ("Sky News", "https://feeds.skynews.com/feeds/rss/world.xml"),
-         ("DW", "https://rss.dw.com/rdf/rss-en-world")]
+FEEDS = [("BBC", "https://feeds.bbci.co.uk/news/business/rss.xml"),
+         ("The Guardian", "https://www.theguardian.com/business/economics/rss"),
+         ("The Guardian", "https://www.theguardian.com/uk/business/rss"),
+         ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258"),
+         ("CNBC", "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10001147"),
+         ("The Economist", "https://www.economist.com/finance-and-economics/rss.xml"),
+         ("NPR", "https://feeds.npr.org/1017/rss.xml"),
+         ("Sky News", "https://feeds.skynews.com/feeds/rss/business.xml")]
+# headlines about the economy itself rank above company news
+ECON = re.compile(r"\b(econom\w*|inflation|interest|rates?|central bank|fed|federal reserve|rba|ecb|bank of england|tariffs?|trade|gdp|recession|growth|jobs|unemployment|wages?|oil|copper|gold|prices?|markets?|stocks?|shares|bonds?|yields?|dollar|yuan|yen|currency|debt|budget|exports?|imports?|housing|mortgages?|opec)\b", re.I)
 # questions, features, live pages, video, opinion and sport are not "big news"
 SKIP = re.compile(r"\?|\b(how|why|what|watch|video|live|podcast|opinion|quiz|pictures|photos|review|analysis|explained|football|cricket|list of|key events|year in)\b", re.I)
 COMMON = set("after says said over with from that this have been will their more than into amid about year years new people first against could world news as is are was were the and for but not his her its who".split())
@@ -69,7 +72,7 @@ def pick(items, n=2):
     alike = lambda a, b: len(sets[a] & sets[b]) >= 2
     score = [len({items[b]["source"] for b in range(len(items)) if alike(a, b)}) for a in range(len(items))]
     chosen = []
-    for a in sorted(range(len(items)), key=lambda a: (-score[a], not items[a]["text"], a)):
+    for a in sorted(range(len(items)), key=lambda a: (not ECON.search(items[a]["title"]), -score[a], not items[a]["text"], a)):
         if not any(len(sets[a] & sets[b]) >= 1 for b in chosen):
             chosen.append(a)
         if len(chosen) == n:
@@ -90,7 +93,7 @@ def news():
             print("feed failed:", name, e, file=sys.stderr)
     if not got:
         raise ValueError("no headlines dated " + day.isoformat())
-    return {"date": day.isoformat(), "lang": "en", "items": pick(got)}
+    return {"date": day.isoformat(), "topic": "econ", "items": pick(got)}
 
 
 WEATHER = ("https://api.open-meteo.com/v1/forecast?latitude=-31.9523&longitude=115.8613"
@@ -114,7 +117,7 @@ def main():
         data = json.load(f)
     jobs = {"weather": weather, "asx": lambda: closes("^AXJO", "Australia/Sydney"), "market": lambda: closes("^GSPC", "America/New_York")}
     yesterday = (dt.datetime.now(PERTH).date() - dt.timedelta(days=1)).isoformat()
-    if data["news"]["date"] != yesterday or data["news"].get("lang") != "en" or len(data["news"]["items"]) < 2:
+    if data["news"]["date"] != yesterday or data["news"].get("topic") != "econ" or len(data["news"]["items"]) < 2:
         jobs["news"] = news
     else:  # nothing to save, but log whether the feeds still work
         try:
