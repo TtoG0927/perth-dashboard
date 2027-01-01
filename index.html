@@ -3,7 +3,7 @@
 <title>伯斯日曆鐘</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日曆鐘">
+<meta name="build" content="dev"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日曆鐘">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap">
 <style>
@@ -14,7 +14,7 @@ html{height:calc(100% + env(safe-area-inset-top,0px));background:#1f8213}body{he
 body{color-scheme:light;color:var(--ink);font:16px/1.4 "Istok Web","Frutiger","Segoe UI","PingFang TC","Noto Sans TC",sans-serif}
 h2{font-size:20px;line-height:1.25;margin:0}small{font-size:15px;color:var(--soft);font-weight:400}p{margin:0}
 .sky{position:absolute;top:0;left:0;width:100%;height:100%}
-main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:grid;gap:10px;grid-template-columns:258px minmax(0,1fr) 336px;grid-template-rows:auto auto minmax(0,1fr)}
+main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:grid;gap:10px;grid-template-columns:284px minmax(0,1fr) 330px;grid-template-rows:auto auto minmax(0,1fr)}
 .g{position:relative;z-index:0;border-radius:18px;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(rgba(255,255,255,.62),rgba(235,248,255,.5) 45%,rgba(205,238,252,.46) 70%,rgba(255,255,255,.68));-webkit-backdrop-filter:blur(7px) saturate(1.35);backdrop-filter:blur(7px) saturate(1.35);box-shadow:0 6px 18px rgba(0,55,110,.38),inset 0 0 14px rgba(255,255,255,.75),inset 0 -10px 18px rgba(120,225,255,.35),inset 0 0 0 1px rgba(255,255,255,.35)}
 /* curved light reflection across the top of each pane, and a glow along its lower edge */
 .g::before{content:"";position:absolute;z-index:-1;left:3px;right:3px;top:3px;height:46%;max-height:120px;border-radius:15px 15px 50% 50%/15px 15px 26px 26px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.18));pointer-events:none}
@@ -38,22 +38,23 @@ main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:gr
 <div class="sai"></div>
 <main>
 <style>
-.cal::before{top:46px}.cal{grid-row:1/4;display:flex;flex-direction:column;text-align:center;overflow:hidden}
-.top{display:flex;justify-content:space-between;padding:10px 16px;font-weight:700;font-size:21px;color:#fff;background:linear-gradient(#7fd0fa,#2a9be6 48%,#0a74c6 52%,#28a9ee);text-shadow:0 1px 2px #044a86}
-#day{font-size:150px;font-weight:700;line-height:1.08;background:linear-gradient(#29aef2,#0a6fc2 50%,#064a92 54%,#1284d6);-webkit-background-clip:text;background-clip:text;color:transparent}
-#lunar{font-size:36px;font-weight:700;line-height:1.2}#gz{font-size:17px;padding:3px 8px 10px;color:var(--soft)}
-.yj{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;padding:0 10px 10px}
-.yj>div{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:8px 2px}
-.yj b{display:block;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;font-size:25px;line-height:48px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#57b51c,#2f8a08 50%,#8fe03a);box-shadow:0 2px 5px rgba(0,50,90,.45)}
+.cal{grid-row:1/3;display:flex;flex-direction:column;overflow:hidden}.cal::before{top:42px;max-height:90px}
+.top{display:flex;justify-content:space-between;padding:6px 16px;font-weight:700;font-size:21px;color:#fff;background:linear-gradient(#7fd0fa,#2a9be6 48%,#0a74c6 52%,#28a9ee);text-shadow:0 1px 2px #044a86}
+.dt{display:flex;align-items:center;justify-content:space-evenly;flex:1}
+#day{font-size:104px;font-weight:700;line-height:1.05;letter-spacing:-3px;padding-right:4px;background:linear-gradient(#29aef2,#0a6fc2 50%,#064a92 54%,#1284d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dt>div+div{flex:1;text-align:center}.dt{padding:0 6px 0 12px}#lunar{font-size:29px;font-weight:700;line-height:1.15}#gz{font-size:16px;line-height:1.25;white-space:pre-line;color:var(--soft)}
+.yj{padding:0 8px 9px}
+.yj>div{display:flex;align-items:center;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:4px 6px;margin-top:6px}
+.yj b{flex:none;width:42px;height:42px;margin-right:9px;border-radius:50%;font-size:22px;line-height:42px;text-align:center;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#57b51c,#2f8a08 50%,#8fe03a);box-shadow:0 2px 5px rgba(0,50,90,.45)}
 .yj div+div b{background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#e0442c,#b01a10 50%,#ff8a5c)}
-.yj p{font-size:20px;line-height:1.42}.yj p i{font-style:normal;white-space:nowrap}
+.yj p{font-size:18px;line-height:1.3;height:47px;overflow:hidden}.yj p i{font-style:normal;white-space:nowrap}
 </style>
 <section class="g cal" aria-label="農民曆"><div class="top"><span id="ym"></span><span id="wd"></span></div>
-<div id="day"></div><div id="lunar">載入農曆中</div><div id="gz"></div>
+<div class="dt"><div id="day"></div><div><div id="lunar">載入中</div><div id="gz"></div></div></div>
 <div class="yj"><div><b>宜</b><p id="yi"></p></div><div><b>忌</b><p id="ji"></p></div></div></section>
 <style>
 .ck{display:flex;align-items:center;justify-content:center}
-#clock{font-size:146px!important;-webkit-filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#clock{font-size:134px!important;-webkit-filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wx{padding:8px 14px 10px}
 .t{display:flex;align-items:center}.t>*+*{margin-left:10px}.t>div:nth-child(2){flex:1}
 #temp{font-size:50px;font-weight:700;line-height:1.15;white-space:nowrap}#cond{font-weight:700;font-size:19px;line-height:1.25}
@@ -68,30 +69,29 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
 <div class="three"><span>體感溫度<b id="feel">--</b></span><span>日照 UV<b id="uv">--</b></span><span>降雨機會<b id="rain">--</b></span></div>
 <div class="three" id="days"></div></section>
 <style>
-.mk{grid-column:2/4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:238px}
-.c{display:flex;flex-direction:column;padding:8px 14px 8px}
-.c .l{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}
-.c .v{font-size:31px;font-weight:700;line-height:1.2}.c .g2{font-size:17px;font-weight:700}
-.c small{font-size:14px;line-height:1.25;white-space:nowrap}
-.c svg{width:100%;flex:1;height:0;display:block;touch-action:pan-y}.c text{font-size:14px;fill:var(--soft)}
+.tr{grid-column:2/4;padding:7px 16px;display:flex;align-items:center}
+.tr h2{flex:0 0 178px;margin-right:12px}.tr h2 small{display:block;white-space:pre-line;line-height:1.25}
+#next{display:flex;align-items:center;justify-content:space-between;flex:1}
+#next span{font-size:16px;line-height:1.15;color:var(--soft);white-space:nowrap;text-align:center}#next b{display:block;font-size:31px;line-height:1.1;color:var(--ink)}
+#next span:first-child{font-size:17px;font-weight:700;color:#fff;padding:4px 22px 7px;border-radius:34px;border:1px solid #06569b;text-shadow:0 1px 2px #033a6e;background:linear-gradient(#5fbdf4,#1c84d4 48%,#0661b0 52%,#1785d6);box-shadow:0 2px 5px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}#next span:first-child b{color:#fff;font-size:38px}
 </style>
-<section class="mk"><div class="g c" id="asx"><h2>ASX 200</h2><div class="l"><span class="v">--</span><span class="g2"></span></div><svg role="img" aria-label="ASX 200"></svg><small></small></div><div class="g c" id="sp"><h2>S&amp;P 500</h2><div class="l"><span class="v">--</span><span class="g2"></span></div><svg role="img" aria-label="S&amp;P 500"></svg><small></small></div><div class="g c" id="house"><h2>西澳樓價中位數</h2><div class="l"><span class="v">--</span><span class="g2"></span></div><svg role="img" aria-label="西澳樓價中位數"></svg><small></small></div></section>
+<section class="g tr"><h2>Mandurah 站開出<small id="tt"></small></h2><div id="next"></div></section>
 <style>
-.low{grid-column:2/4;display:grid;grid-template-columns:minmax(0,1fr) 336px;grid-template-rows:minmax(0,1fr);gap:10px}
-.nw{padding:10px 16px;display:flex;flex-direction:column;overflow:hidden}
-#news{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-around}
-#news li+li{border-top:1.5px solid var(--line);padding-top:6px}
+.low{grid-column:1/4;display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);grid-template-rows:minmax(0,1fr);gap:10px}
+.mk{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}
+.c{display:grid;grid-template-columns:176px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:10px;padding:6px 14px;align-items:center}
+.c .v{font-size:33px;font-weight:700;line-height:1.15;white-space:nowrap}.c .g2{font-size:19px;font-weight:700;line-height:1.2}
+.c small{display:block;font-size:14px;line-height:1.25;white-space:nowrap}
+.c svg{width:100%;height:100%;display:block;touch-action:pan-y}.c text{font-size:14px;fill:var(--soft)}
+.nw{padding:12px 20px;display:flex;flex-direction:column;overflow:hidden}
+#news{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-evenly}
+#news li+li{border-top:1.5px solid var(--line);padding-top:10px}
 #news a{color:inherit;text-decoration:none;display:block}
-#news strong,#news li span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#news strong{font-size:20px;line-height:1.22}#news li span{font-size:16px;line-height:1.3;color:var(--soft)}#news em{font-style:normal;font-weight:700}
-.tr{padding:10px 16px;display:flex;flex-direction:column}
-.tr h2 small{display:block;white-space:pre-line;line-height:1.3}
-#next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;align-content:space-evenly}
-#next span{font-size:15px;line-height:1.2;color:var(--soft);white-space:nowrap;text-align:center}#next b{display:block;font-size:28px;line-height:1.15;color:var(--ink)}
-#next span:first-child{grid-column:1/4;display:flex;align-items:center;justify-content:space-evenly;font-size:20px;font-weight:700;color:#fff;padding:3px 12px 5px;border-radius:32px;border:1px solid #06569b;text-shadow:0 1px 2px #033a6e;background:linear-gradient(#5fbdf4,#1c84d4 48%,#0661b0 52%,#1785d6);box-shadow:0 2px 5px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}#next span:first-child b{color:#fff;font-size:42px}
+#news strong,#news li span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#news strong{font-size:25px;line-height:1.2}#news li span{font-size:19px;line-height:1.3;color:var(--soft);margin-top:4px}#news em{font-style:normal;font-weight:700}
 </style>
-<div class="low"><section class="g nw"><h2>昨日世界大事 <small id="nd"></small></h2><ol id="news"><li><span>等待新聞資料</span></li></ol></section>
-<section class="g tr"><h2>Mandurah 站開出<small id="tt"></small></h2><div id="next"></div></section></div>
+<div class="low"><section class="mk"><div class="g c" id="asx"><div><h2>ASX 200</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="ASX 200"></svg></div><div class="g c" id="sp"><div><h2>S&amp;P 500</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="S&amp;P 500"></svg></div><div class="g c" id="house"><div><h2>西澳樓價中位數</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="西澳樓價中位數"></svg></div></section>
+<section class="g nw"><h2>昨日世界大事 <small id="nd"></small></h2><ol id="news"><li><span>等待新聞資料</span></li></ol></section></div>
 </main>
 <a class="src" href="https://open-meteo.com/">天氣：Open-Meteo</a>
 
@@ -112,7 +112,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
       return;
     }
     put("lunar", a[2] + (a[6] ? " " + a[6] : ""));
-    put("gz", a[0] + "年(" + a[1] + ") " + a[3] + "日 " + a[7]);
+    put("gz", a[0] + "年(" + a[1] + ") " + a[3] + "日\n" + a[7]);
     $("yi").innerHTML = few(a[4]).split(" ").map((x) => "<i>" + x + "</i>").join(" ");
     $("ji").innerHTML = few(a[5]).split(" ").map((x) => "<i>" + x + "</i>").join(" ");
   }, age2 = function() {
@@ -149,7 +149,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
         if (t >= k * 6e4) o.push(t);
       });
     }
-    put("tt", "往 Perth 約 53 分鐘，" + TN[kind(new Date(day))]);
+    put("tt", "往 Perth 約 53 分鐘\n" + TN[kind(new Date(day))]);
     $("next").innerHTML = o.slice(0, 4).map((t) => {
       const d = new Date(t), n = Math.round(t / 6e4 - k);
       return "<span><b>".concat(p2(d.getUTCHours()), ":").concat(p2(d.getUTCMinutes()), "</b>").concat(n < 1 ? "即將開出" : n < 60 ? n + " 分鐘後" : Math.floor(n / 60) + "時" + n % 60 + "分後", "</span>");
@@ -171,7 +171,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
       box.querySelector(k).textContent = z;
     };
     t(".v", c.f(v[i]));
-    t(".g2", i ? (q < 0 ? "▼ " : q > 0 ? "▲ " : "") + Math.abs(q / v[i - 1] * 100).toFixed(2) + "%" + (id === "house" ? "" : "") : "");
+    t(".g2", i ? (q < 0 ? "▼ " : q > 0 ? "▲ " : "") + Math.abs(q / v[i - 1] * 100).toFixed(2) + "%" + (id === "house" ? " 按月" : "") : "");
     t("small", c.l(rows2[i].d) + (id === "house" ? " " + c.n : c.n));
     s.setAttribute("aria-label", "由 ".concat(c.l(rows2[0].d), " ").concat(c.f(v[0]), " 到 ").concat(c.l(rows2[n - 1].d), " ").concat(c.f(v[n - 1])));
   }, fit2 = function() {
@@ -212,7 +212,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     return +a[1] + "月" + +a[2] + "日";
   };
   let alm = null, shown = "", wx = null, rows = [], pick = -1;
-  const few = (s) => s.split(" ").slice(0, 22).join(" ");
+  const few = (s) => s.split(" ").slice(0, 8).join(" ");
   const uvn = (u) => u >= 11 ? "極高" : u >= 8 ? "甚高" : u >= 6 ? "高" : u >= 3 ? "中等" : "低";
   const ok = (x) => x !== null && x !== "" && isFinite(x);
   const M = (t) => {
@@ -247,7 +247,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     const a = s.split("-");
     return a[0] + "年" + +a[1] + "月";
   };
-  const C = { asx: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, sp: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, house: { f: usd, l: ym, n: "大伯斯獨立屋 (按月)", a: (v) => Math.round(v / 1e3) + "K" } };
+  const C = { asx: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, sp: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, house: { f: usd, l: ym, n: "大伯斯獨立屋", a: (v) => Math.round(v / 1e3) + "K" } };
   const clean = (r) => (r || []).map((r2) => ({ d: String(r2.d).replace(/[^\d-]/g, ""), c: +r2.c })).filter((r2) => r2.c > 0).sort((a, b) => a.d < b.d ? -1 : 1);
   const ser = (id, n) => (v) => {
     C[id].rows = clean(v.rows).slice(-n);
@@ -299,6 +299,12 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
   // live weather first; if that fails, the copy the scheduled job saved, unless the page already shows something newer
   const sky = (b) => live().catch((e) => b.then((v) => { const w = v && v.weather; if (!w) throw e; if (!wx || Date.parse(w.at) > Date.parse(wx.at)) show(w.raw, w.at); }));
   let busy = false;
+  const mine = document.querySelector("meta[name=build]").content;
+  const newer = () => fetch("build.txt?t=" + Date.now(), { cache: "no-store" }).then((r) => r.ok ? r.text() : "").then((b) => {
+    b = b.trim();
+    if (/^[0-9a-f]{7,40}$/.test(b) && b !== mine && mine !== "dev" && location.search !== "?b=" + b) location.replace(location.pathname + "?b=" + b);
+  }).catch(() => {});
+  newer(); setInterval(newer, 3e5);
   $("go").addEventListener("click", refresh2);
   refresh2();
   setInterval(refresh2, 9e5);
