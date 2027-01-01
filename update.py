@@ -56,6 +56,7 @@ def news():
                 got += [n for n in parse(r.read(), name, day) if n["title"] not in {g["title"] for g in got}]
         except Exception as e:
             print("feed failed:", name, e, file=sys.stderr)
+        print("headlines so far:", name, len(got))
         if len(got) >= 5:
             break
     if not got:
@@ -70,6 +71,11 @@ def main():
     yesterday = (dt.datetime.now(PERTH).date() - dt.timedelta(days=1)).isoformat()
     if data["news"]["date"] != yesterday or len(data["news"]["items"]) < 5:
         jobs["news"] = news
+    else:  # nothing to save, but log whether the feeds still work
+        try:
+            print("news check:", [n["title"] for n in news()["items"]])
+        except Exception as e:
+            print("news check failed:", e, file=sys.stderr)
     for key, job in jobs.items():
         try:
             data[key] = job()
