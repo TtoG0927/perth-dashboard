@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>伯斯日曆鐘</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日曆鐘">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap">
+<style>
+/* Frutiger Aero, one palette in both themes. iPadOS 15 Safari on an old GPU: no backdrop-filter, no light-dark(), no animation */
+:root{--ink:#06345c;--soft:#33617f;--line:#b4d6e6;--blue:#0a7fd0;--green:#3f9e10}
+*{box-sizing:border-box;min-width:0;min-height:0}
+html,body{height:100%;margin:0;overflow:hidden}
+body{color-scheme:light;background:#3db4ee;color:var(--ink);font:16px/1.4 "Istok Web","Frutiger","Segoe UI","PingFang TC","Noto Sans TC",sans-serif}
+h2{font-size:17px;line-height:1.3;margin:0}small{font-size:13px;color:var(--soft);font-weight:400}p{margin:0}
+.sky{position:fixed;top:0;left:0;width:100%;height:100%}
+main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:grid;gap:10px;grid-template-columns:258px minmax(0,1fr) 300px;grid-template-rows:auto auto minmax(0,1fr)}
+.g{position:relative;border-radius:16px;border:1px solid #fff;background:linear-gradient(rgba(255,255,255,.95),rgba(232,247,255,.9) 46%,rgba(210,238,251,.9) 50%,rgba(240,252,255,.92));box-shadow:0 3px 12px rgba(0,60,110,.35),inset 0 0 0 1px rgba(255,255,255,.7)}
+.src{position:fixed;right:14px;bottom:0;font-size:9px;line-height:11px;color:#fff;text-decoration:none;text-shadow:0 1px 1px #063}
+</style></head><body>
+<svg class="sky" viewBox="0 0 1024 704" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+<linearGradient id="s" x2="0" y2="1"><stop stop-color="#0c78cf"/><stop offset=".55" stop-color="#4cc3f3"/><stop offset="1" stop-color="#d9f7ff"/></linearGradient>
+<linearGradient id="h1" x2="0" y2="1"><stop stop-color="#b9ec4a"/><stop offset="1" stop-color="#3da51a"/></linearGradient>
+<linearGradient id="h2" x2="0" y2="1"><stop stop-color="#8fdc2c"/><stop offset="1" stop-color="#1c7d12"/></linearGradient>
+<linearGradient id="w" x2="0" y2="1"><stop stop-color="#7fe6f5"/><stop offset="1" stop-color="#0b9fd0"/></linearGradient>
+<linearGradient id="ar" x2="0" y2="1"><stop stop-color="#1ea5ee" stop-opacity=".5"/><stop offset="1" stop-color="#1ea5ee" stop-opacity=".05"/></linearGradient>
+<radialGradient id="sun"><stop stop-color="#fff"/><stop offset=".25" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="bb" cx=".5" cy=".55"><stop stop-color="#fff" stop-opacity=".05"/><stop offset=".78" stop-color="#bff1ff" stop-opacity=".25"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></radialGradient>
+<g id="b"><circle r="40" fill="url(#bb)"/><ellipse cx="-10" cy="-22" rx="18" ry="9" fill="#fff" opacity=".8" transform="rotate(-24 -10 -22)"/><circle cx="18" cy="22" r="4" fill="#fff" opacity=".8"/></g></defs>
+<path fill="url(#s)" d="M0-900H1024V704H0z"/><circle cx="650" cy="60" r="330" fill="url(#sun)"/>
+<g fill="#fff" opacity=".8"><path d="M20 210q-4-34 34-32 12-40 58-26 30-24 56 8 44-4 40 34 24 4 20 16z"/><path d="M780 250q-2-30 34-28 16-38 62-22 34-16 52 14 40-2 36 36z"/></g>
+<path fill="url(#h1)" d="M0 470Q240 350 520 470T1024 420V704H0z"/><path fill="url(#w)" d="M330 560Q600 490 1024 540V704H240z"/><path fill="#fff" opacity=".45" d="M420 556q260-38 604-8v6q-330-26-604 2z"/>
+<path fill="url(#h2)" d="M0 540Q260 500 470 640T1024 640V704H0z"/><use href="#b" transform="translate(318 40) scale(0.5)"/><use href="#b" transform="translate(985 250) scale(0.75)"/><use href="#b" transform="translate(40 600) scale(0.9)"/><use href="#b" transform="translate(300 655) scale(0.45)"/><use href="#b" transform="translate(700 668) scale(0.6)"/><use href="#b" transform="translate(1000 600) scale(1.1)"/><use href="#b" transform="translate(520 10) scale(0.35)"/><use href="#b" transform="translate(14 300) scale(0.4)"/></svg>
+<main>
+<style>
+.cal{grid-row:1/4;display:flex;flex-direction:column;text-align:center;overflow:hidden}
+.top{display:flex;justify-content:space-between;padding:10px 16px;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(#7fd0fa,#2a9be6 48%,#0a74c6 52%,#28a9ee);text-shadow:0 1px 2px #044a86}
+#day{font-size:158px;font-weight:700;line-height:1.12;background:linear-gradient(#29aef2,#0a6fc2 50%,#064a92 54%,#1284d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lunar{font-size:31px;font-weight:700;line-height:1.2}#gz{font-size:15px;padding:3px 8px 10px;color:var(--soft)}
+.yj{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;padding:0 10px 10px}
+.yj>div{background:rgba(255,255,255,.72);border-radius:12px;padding:10px 6px}
+.yj b{display:block;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;font-size:25px;line-height:48px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#57b51c,#2f8a08 50%,#8fe03a);box-shadow:0 2px 5px rgba(0,50,90,.45)}
+.yj div+div b{background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#e0442c,#b01a10 50%,#ff8a5c)}
+.yj p{font-size:15px;line-height:1.5}
+</style>
+<section class="g cal" aria-label="農民曆"><div class="top"><span id="ym"></span><span id="wd"></span></div>
+<div id="day"></div><div id="lunar">載入農曆中</div><div id="gz"></div>
+<div class="yj"><div><b>宜</b><p id="yi"></p></div><div><b>忌</b><p id="ji"></p></div></div></section>
+<style>
+.ck{display:flex;align-items:center;justify-content:center}
+#clock{font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wx{padding:8px 14px}
+.t{display:flex;align-items:center}.t>*+*{margin-left:10px}.t>div:nth-child(2){flex:1}
+#temp{font-size:44px;font-weight:700;line-height:1.2;white-space:nowrap}#cond{font-weight:700;line-height:1.25}
+.t small{display:block;line-height:1.25}
+button{font:700 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 13px;border:1px solid #2b7a06;border-radius:22px;color:#fff;text-shadow:0 1px 2px #1d5502;background:linear-gradient(#a5e25a,#55ae1c 48%,#2f8806 52%,#62c022);box-shadow:0 2px 4px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}
+button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disabled{opacity:.7}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px;color:var(--soft);margin-top:5px;white-space:nowrap}
+.three b{display:block;font-size:17px;line-height:1.25;color:var(--ink)}#days{border-top:1px solid var(--line);padding-top:5px}#days b{font-size:14px}
+</style>
+<section class="g ck"><div id="clock" role="timer">--:--</div></section>
+<section class="g wx"><div class="t"><div id="temp">--°</div><div><div id="cond">伯斯天氣</div><small id="wat"></small></div><button id="go" type="button">更新</button></div>
+<div class="three"><span>體感溫度<b id="feel">--</b></span><span>日照指數 UV<b id="uv">--</b></span><span>降雨機會<b id="rain">--</b></span></div>
+<div class="three" id="days"></div></section>
+<style>
+.tr{grid-column:2/4;display:flex;align-items:center;padding:7px 14px}.tr>*+*{margin-left:18px}
+.tr h2{flex:0 0 190px}.tr h2 small{display:block;white-space:pre-line;line-height:1.3}
+#next{display:flex;align-items:center;flex:1;justify-content:space-between}
+#next span{font-size:13px;line-height:1.2;color:var(--soft);white-space:nowrap;text-align:center}#next b{display:block;font-size:25px;line-height:1.15;color:var(--ink)}
+#next span:first-child{color:#fff;padding:5px 18px 7px;border-radius:26px;border:1px solid #06569b;text-shadow:0 1px 2px #033a6e;background:linear-gradient(#5fbdf4,#1c84d4 48%,#0661b0 52%,#1785d6);box-shadow:0 2px 5px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}#next span:first-child b{color:#fff;font-size:30px}
+</style>
+<section class="g tr"><h2>Mandurah 站開出<small id="tt"></small></h2><div id="next"></div></section>
+<style>
+.low{grid-column:2/4;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:minmax(0,1fr);gap:10px}
+.nw{padding:8px 14px;display:flex;flex-direction:column}
+#news{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-around}
+#news li{padding:4px 0;border-top:1px solid var(--line)}
+#news a{color:inherit;text-decoration:none;display:block}#news strong{display:block;font-size:16px;line-height:1.35}
+#news li span{font-size:13px;line-height:1.4;color:var(--soft);display:block}#news em{font-style:normal}
+.mk{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}
+.c{display:grid;grid-template-columns:122px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:8px;padding:6px 12px;align-items:center}
+.c h2{font-size:15px}.c .v{font-size:23px;font-weight:700;line-height:1.2;white-space:nowrap}.c .g2{font-size:13px;font-weight:700;white-space:nowrap}.c small{display:block;line-height:1.25}
+.c svg{width:100%;height:100%;max-height:150px;display:block;touch-action:pan-y}.c text{font-size:13px;fill:var(--soft)}
+</style>
+<div class="low"><section class="g nw"><h2>昨日世界大事 <small id="nd"></small></h2><ol id="news"><li><span>等待新聞資料</span></li></ol></section>
+<section class="mk">
+<div class="g c" id="asx"><div><h2>ASX 200</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="ASX 200"></svg></div>
+<div class="g c" id="sp"><div><h2>S&amp;P 500</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="S&amp;P 500"></svg></div>
+<div class="g c" id="house"><div><h2>西澳樓價中位數</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="西澳樓價中位數"></svg></div>
+</section></div>
+</main>
+<a class="src" href="https://open-meteo.com/">天氣：Open-Meteo</a>
+
+<script>
+{
+  let sheet2 = function(d) {
+    const k = key(d);
+    if (shown === k + !!alm) return;
+    shown = k + !!alm;
+    put("ym", d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月");
+    put("wd", "星期" + W[d.getUTCDay()]);
+    put("day", String(d.getUTCDate()));
+    if (!alm) return;
+    const a = alm[k];
+    if (!a) {
+      put("lunar", "農曆資料已到期");
+      ["gz", "yi", "ji"].forEach((i) => put(i, ""));
+      return;
+    }
+    put("lunar", a[2] + (a[6] ? " " + a[6] : ""));
+    put("gz", a[0] + "年(" + a[1] + ") " + a[3] + "日 " + a[7]);
+    put("yi", few(a[4]));
+    put("ji", few(a[5]));
+  }, age2 = function() {
+    if (!wx) return;
+    const t = Date.parse(wx.at), d = perth(t), old = Date.now() - t > 576e5;
+    put("wat", (old ? "資料較舊，" : "") + "更新於 " + (key(d) === key(perth()) ? "" : md(key(d)) + " ") + p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()));
+  }, tick2 = function() {
+    const d = perth();
+    trains2();
+    put("clock", p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()));
+    sheet2(d);
+    age2();
+  }, weather2 = function(v) {
+    wx = v;
+    put("temp", Math.round(v.temp) + "°C");
+    put("cond", "伯斯 " + v.cond);
+    put("feel", ok(v.feels) ? Math.round(v.feels) + "°C" : "--");
+    put("uv", ok(v.uv) ? Math.round(v.uv) + " " + uvn(v.uv) : "--");
+    put("rain", ok(v.rain) ? Math.round(v.rain) + "%" : "--");
+    $("days").innerHTML = (v.days || []).slice(0, 3).map((x) => {
+      const a = String(x.d).split("-"), w = new Date(Date.UTC(+a[0], a[1] - 1, +a[2])).getUTCDay();
+      return "<span>週".concat(W[w]).concat(ok(x.rain) ? " 雨 " + Math.round(+x.rain) + "%" : "", "<b>").concat(Math.round(+x.hi), "° / ").concat(Math.round(+x.lo), "°</b></span>");
+    }).join("");
+    age2();
+  }, trains2 = function() {
+    const now = perth().getTime(), k = Math.floor(now / 6e4);
+    if (k === tm) return;
+    tm = k;
+    const day = Math.floor(now / 864e5) * 864e5, o = [];
+    for (const j of [-1, 0, 1]) {
+      const b = day + j * 864e5;
+      TT[kind(new Date(b))].forEach((m) => {
+        const t = b + m * 6e4;
+        if (t >= k * 6e4) o.push(t);
+      });
+    }
+    put("tt", "往 Perth，約 53 分鐘車程\n" + TN[kind(new Date(day))]);
+    $("next").innerHTML = o.slice(0, 5).map((t) => {
+      const d = new Date(t), n = Math.round(t / 6e4 - k);
+      return "<span><b>".concat(p2(d.getUTCHours()), ":").concat(p2(d.getUTCMinutes()), "</b>").concat(n < 1 ? "即將開出" : n < 60 ? n + " 分鐘後" : Math.floor(n / 60) + "時" + n % 60 + "分後", "</span>");
+    }).join("");
+  }, news2 = function(v) {
+    put("nd", md(v.date));
+    $("news").innerHTML = (v.items || []).slice(0, 5).map((n) => {
+      const b = "<strong>".concat(esc(n.title), "</strong><span>").concat(esc(n.text), " <em>").concat(esc(n.source), "</em></span>");
+      return "<li>" + (/^https:\/\//.test(n.url) ? '<a href="'.concat(esc(n.url), '" target="_blank" rel="noopener">').concat(b, "</a>") : b) + "</li>";
+    }).join("");
+  }, draw2 = function(id) {
+    var _a;
+    const c = C[id], rows2 = c.rows || [], n = rows2.length, box = $(id), s = box.querySelector("svg"), w = s.clientWidth, h = s.clientHeight;
+    if (n < 2 || !w) return;
+    const v = rows2.map((r) => r.c), lo = Math.min(...v), hi = Math.max(...v), R = w - 42, T = 8, B = h - 24, pick2 = (_a = c.pick) != null ? _a : -1, i = pick2 < 0 ? n - 1 : pick2;
+    const x = (j) => 5 + j / (n - 1) * (R - 12), y = (q2) => B - (q2 - lo) / (hi - lo || 1) * (B - T), short = (d) => id === "house" ? d.slice(2, 4) + "年" + +d.slice(5) + "月" : md(d);
+    s.innerHTML = [lo, hi].map((q2) => '<path d="M0 '.concat(y(q2), "H").concat(R, '" stroke="var(--line)"/><text x="').concat(w, '" y="').concat(y(q2) + 4, '" text-anchor="end">').concat(c.a(q2), "</text>")).join("") + (pick2 < 0 ? "" : '<path d="M'.concat(x(i), " ").concat(T, "V").concat(B, '" stroke="var(--soft)"/>')) + '<path d="M'.concat(x(0), " ").concat(B).concat(v.map((q2, j) => "L" + x(j).toFixed(1) + " " + y(q2).toFixed(1)).join(""), "V").concat(B, 'Z" fill="url(#ar)"/><path d="').concat(v.map((q2, j) => (j ? "L" : "M") + x(j).toFixed(1) + " " + y(q2).toFixed(1)).join(""), '" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/><circle cx="').concat(x(i), '" cy="').concat(y(v[i]), '" r="5" fill="var(--blue)" stroke="#fff" stroke-width="2"/><text x="0" y="').concat(h - 5, '">').concat(short(rows2[0].d), '</text><text x="').concat(R, '" y="').concat(h - 5, '" text-anchor="end">').concat(short(rows2[n - 1].d), "</text>");
+    const q = i ? v[i] - v[i - 1] : 0, t = (k, z) => {
+      box.querySelector(k).textContent = z;
+    };
+    t(".v", c.f(v[i]));
+    t(".g2", i ? (q < 0 ? "▼ " : q > 0 ? "▲ " : "") + Math.abs(q / v[i - 1] * 100).toFixed(2) + "%" + (id === "house" ? " 按月" : "") : "");
+    t("small", c.l(rows2[i].d) + (id === "house" ? " " + c.n : c.n));
+    s.setAttribute("aria-label", "由 ".concat(c.l(rows2[0].d), " ").concat(c.f(v[0]), " 到 ").concat(c.l(rows2[n - 1].d), " ").concat(c.f(v[n - 1])));
+  }, fit2 = function() {
+    const W2 = innerWidth, H = innerHeight, k = Math.min(W2 / 1024, H / 690), m = document.querySelector("main"), h = Math.min(H / k, 800);
+    m.style.width = W2 / k + "px";
+    m.style.height = h + "px";
+    m.style.transform = "translateY(".concat(Math.max(0, (H - h * k) / 2), "px) scale(").concat(k, ")");
+  }, refresh2 = function() {
+    if (busy) return;
+    busy = true;
+    const g = $("go");
+    g.disabled = true;
+    g.textContent = "更新中";
+    let bad = 0;
+    const no = (e) => {
+      bad++;
+      console.error(e);
+    };
+    Promise.all([sky().catch(no), board().catch(no)]).then(() => {
+      busy = false;
+      g.disabled = false;
+      g.textContent = bad ? "部分失敗" : "更新";
+      if (bad) setTimeout(() => {
+        if (!busy) g.textContent = "更新";
+      }, 8e3);
+    });
+  };
+  var sheet = sheet2, age = age2, tick = tick2, weather = weather2, trains = trains2, news = news2, draw = draw2, fit = fit2, refresh = refresh2;
+  const $ = (i) => document.getElementById(i), p2 = (n) => String(n).padStart(2, "0"), W = "日一二三四五六";
+  const put = (i, t) => {
+    if ($(i).textContent !== t) $(i).textContent = t;
+  };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const perth = (t = Date.now()) => new Date(t + 288e5);
+  const key = (d) => d.getUTCFullYear() + "-" + p2(d.getUTCMonth() + 1) + "-" + p2(d.getUTCDate());
+  const md = (s) => {
+    const a = String(s).split("-");
+    return +a[1] + "月" + +a[2] + "日";
+  };
+  let alm = null, shown = "", wx = null, rows = [], pick = -1;
+  const few = (s) => s.split(" ").slice(0, 20).join(" ");
+  const uvn = (u) => u >= 11 ? "極高" : u >= 8 ? "甚高" : u >= 6 ? "高" : u >= 3 ? "中等" : "低";
+  const ok = (x) => x !== null && x !== "" && isFinite(x);
+  const M = (t) => {
+    const a = t.split(":");
+    return a[0] * 60 + +a[1];
+  }, L = (s) => s.split(" ").map(M);
+  const loop = (a, b, ms) => {
+    const o = [];
+    for (let h = a; h <= b; h++) ms.forEach((m) => o.push(h * 60 + m));
+    return o;
+  };
+  const Q = [10, 25, 40, 55], late = L("20:17 20:47 21:17 21:47 22:17 22:47 23:17"), owl = L("24:17 24:57");
+  const wk = [
+    ...L("4:30 4:45 5:00 5:15 5:28 5:38 5:48 5:58 6:08 6:17 6:22 6:27 6:37 6:42 6:47 6:57 7:02 7:07 7:17 7:27 7:37 7:47 7:57 8:07 8:18 8:28 8:38 8:48 8:58"),
+    ...loop(9, 11, Q),
+    ...L("12:10 12:25 12:38 12:48 12:58"),
+    ...loop(13, 17, [8, 18, 28, 38, 48, 58]),
+    ...L("18:08 18:18 18:28 18:40 18:55"),
+    ...loop(19, 19, Q),
+    ...L("20:10 20:25 20:47 21:17 21:47 22:17 22:47 23:17")
+  ];
+  const sat = [...L("5:00 5:30 5:55"), ...loop(6, 19, Q), ...late, ...owl], sun = [...L("6:25 6:40 6:55"), ...loop(7, 17, Q), ...L("18:10 18:25 18:47 19:17 19:47"), ...late];
+  const HOL = "2027-01-01 2027-01-26 2027-03-01 2027-03-26 2027-03-29 2027-04-26 2027-06-07 2027-09-27 2027-12-25 2027-12-27 2027-12-28".split(" ");
+  const kind = (d) => {
+    const w = d.getUTCDay();
+    return HOL.includes(key(d)) || !w ? "sun" : w === 6 ? "sat" : w === 5 ? "fri" : "wk";
+  };
+  const TT = { sun, sat, wk, fri: [...wk, ...owl] }, TN = { sun: "星期日及假期班次", sat: "星期六班次", wk: "平日班次", fri: "平日班次" };
+  let tm = "";
+  const num = (n) => n.toLocaleString("en-AU", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), usd = (n) => "$" + Math.round(n).toLocaleString("en-AU");
+  const ym = (s) => {
+    const a = s.split("-");
+    return a[0] + "年" + +a[1] + "月";
+  };
+  const C = { asx: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, sp: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, house: { f: usd, l: ym, n: "大伯斯獨立屋", a: (v) => Math.round(v / 1e3) + "K" } };
+  const clean = (r) => (r || []).map((r2) => ({ d: String(r2.d).replace(/[^\d-]/g, ""), c: +r2.c })).filter((r2) => r2.c > 0).sort((a, b) => a.d < b.d ? -1 : 1);
+  const ser = (id, n) => (v) => {
+    C[id].rows = clean(v.rows).slice(-n);
+    C[id].pick = -1;
+    draw2(id);
+  };
+  const all = () => Object.keys(C).forEach(draw2), ro = window.ResizeObserver ? new ResizeObserver(all) : { observe() {
+  } };
+  addEventListener("resize", () => setTimeout(all, 50));
+  for (const id in C) {
+    const s = $(id).querySelector("svg");
+    let back = 0;
+    const f = (e) => {
+      const n = (C[id].rows || []).length;
+      if (n < 2) return;
+      const b = s.getBoundingClientRect();
+      C[id].pick = Math.max(0, Math.min(n - 1, Math.round(((e.clientX - b.left) * s.clientWidth / b.width - 5) / (s.clientWidth - 54) * (n - 1))));
+      draw2(id);
+      clearTimeout(back);
+      back = setTimeout(() => {
+        C[id].pick = -1;
+        draw2(id);
+      }, 5e3);
+    };
+    s.addEventListener("pointerdown", f);
+    s.addEventListener("pointermove", f);
+    ro.observe(s);
+  }
+  addEventListener("resize", fit2);
+  fit2();
+  tick2();
+  setInterval(tick2, 1e3);
+  const loadAlm = () => fetch("almanac.json").then((r) => r.json()).then((j) => {
+    alm = j;
+    tick2();
+  }).catch(() => setTimeout(loadAlm, 3e4));
+  loadAlm();
+  const on = { weather: weather2, news: news2, asx: ser("asx", 23), market: ser("sp", 23), house: ser("house", 24) };
+  const CODE = (c) => c === 0 ? "晴" : c < 3 ? "大致晴" : c === 3 ? "多雲" : c < 50 ? "有霧" : c < 60 ? "毛毛雨" : c < 70 ? "有雨" : c < 80 ? "有雪" : c < 83 ? "驟雨" : c < 90 ? "有雪" : "雷暴";
+  const json = (u) => fetch(u, { cache: "no-store" }).then((r) => {
+    if (!r.ok) throw Error(r.status);
+    return r.json();
+  });
+  const sky = () => json("https://api.open-meteo.com/v1/forecast?latitude=-31.9523&longitude=115.8613&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max&forecast_days=3&timezone=Australia%2FPerth").then((v) => {
+    const d = v.daily;
+    weather2({
+      temp: v.current.temperature_2m,
+      feels: v.current.apparent_temperature,
+      cond: CODE(v.current.weather_code),
+      uv: d.uv_index_max[0],
+      rain: d.precipitation_probability_max[0],
+      at: (/* @__PURE__ */ new Date()).toISOString(),
+      days: d.time.map((t, i) => ({ d: t, hi: d.temperature_2m_max[i], lo: d.temperature_2m_min[i], rain: d.precipitation_probability_max[i] }))
+    });
+  });
+  const board = () => json("data.json?t=" + Date.now()).then((v) => ["news", "asx", "market", "house"].forEach((k) => {
+    try {
+      if (v[k]) on[k](v[k]);
+    } catch (e) {
+      console.error(k, e);
+    }
+  }));
+  let busy = false;
+  $("go").addEventListener("click", refresh2);
+  refresh2();
+  setInterval(refresh2, 9e5);
+}
+</script></body></html>

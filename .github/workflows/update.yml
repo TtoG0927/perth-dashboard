@@ -1,0 +1,39 @@
+name: update dashboard
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule: # UTC; Perth is UTC+8
+    - cron: "8 21 * * 0-4"           # Mon-Fri 05:08 Perth
+    - cron: "8 10 * * 1-5"           # Mon-Fri 18:08 Perth
+    - cron: "8 16,19,22 * * 5,6"     # Sat, Sun 00:08 03:08 06:08 Perth
+    - cron: "8 1,4,7,10,13 * * 6,0"  # Sat, Sun 09:08 to 21:08 Perth
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: dashboard
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance
+      - run: python update.py
+      - name: Save data
+        run: |
+          git config user.name "dashboard"
+          git config user.email "actions@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || (git commit -m "Update data" && git push)
+      - run: mkdir _site && cp index.html data.json almanac.json _site/
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4
