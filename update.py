@@ -66,13 +66,20 @@ def pairs(title):
     return {w[:6] for w in re.findall(r"[a-z]{3,}", title.lower()) if w not in COMMON}
 
 
+def weight(item):
+    """World-economy words in the headline count double those in the summary; UK-local stories and surveys drop."""
+    words = lambda t: len({w.lower() for w in ECON.findall(t)})
+    local = re.search(r"\b(UK|Britain|British|London|England|Scotland|Wales|Burnham|thinktank|survey|readers|households|HMRC)\b", item["title"])
+    return 2 * words(item["title"]) + words(item["text"]) - (4 if local else 0)
+
+
 def pick(items, n=2):
     """Most widely reported first: score a story by how many outlets carry a similar headline, one item per story."""
     sets = [pairs(i["title"]) for i in items]
     alike = lambda a, b: len(sets[a] & sets[b]) >= 2
     score = [len({items[b]["source"] for b in range(len(items)) if alike(a, b)}) for a in range(len(items))]
     chosen = []
-    for a in sorted(range(len(items)), key=lambda a: (not ECON.search(items[a]["title"]), -score[a], not items[a]["text"], a)):
+    for a in sorted(range(len(items)), key=lambda a: (-weight(items[a]) - 2 * (score[a] - 1), a)):
         if not any(len(sets[a] & sets[b]) >= 1 for b in chosen):
             chosen.append(a)
         if len(chosen) == n:
@@ -89,11 +96,13 @@ def news():
                 new = parse(r.read(), name, day)
             got += new
             print("headlines:", name, len(new))
+            for n in new:
+                print("  -", n["title"])
         except Exception as e:
             print("feed failed:", name, e, file=sys.stderr)
     if not got:
         raise ValueError("no headlines dated " + day.isoformat())
-    return {"date": day.isoformat(), "topic": "econ", "items": pick(got)}
+    return {"date": day.isoformat(), "topic": "economy", "items": pick(got)}
 
 
 WEATHER = ("https://api.open-meteo.com/v1/forecast?latitude=-31.9523&longitude=115.8613"
@@ -117,7 +126,7 @@ def main():
         data = json.load(f)
     jobs = {"weather": weather, "asx": lambda: closes("^AXJO", "Australia/Sydney"), "market": lambda: closes("^GSPC", "America/New_York")}
     yesterday = (dt.datetime.now(PERTH).date() - dt.timedelta(days=1)).isoformat()
-    if data["news"]["date"] != yesterday or data["news"].get("topic") != "econ" or len(data["news"]["items"]) < 2:
+    if data["news"]["date"] != yesterday or data["news"].get("topic") != "economy" or len(data["news"]["items"]) < 2:
         jobs["news"] = news
     else:  # nothing to save, but log whether the feeds still work
         try:
