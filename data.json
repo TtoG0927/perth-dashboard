@@ -1,19 +1,19 @@
 {
  "news": {
   "date": "2026-12-31",
-  "lang": "en",
+  "topic": "econ",
   "items": [
    {
-    "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
-    "text": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on…",
+    "title": "Trump signs legislation to ban Chinese cars from US market",
+    "text": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and…",
     "source": "BBC",
-    "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss"
+    "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss"
    },
    {
-    "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
-    "text": "The vehicle had been travelling to Georgia for new year's celebrations before it plunged 50m down a slope.",
-    "source": "BBC",
-    "url": "https://www.bbc.co.uk/news/articles/cxg55q0zp831o?at_medium=RSS&at_campaign=rss"
+    "title": "Burnham’s ‘growth in every postcode’ goal will fail unless less is spent in London, says thinktank",
+    "text": "London receives four times more investment per person from public financial institutions than West Midlands, research by Demos…",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/politics/2026/dec/31/growth-in-every-postcode-demands-investment-outside-london-report"
    }
   ]
  },
@@ -261,13 +261,13 @@
    }
   ]
  },
- "at": "2027-01-01T18:39+08:00",
+ "at": "2027-01-01T18:41+08:00",
  "weather": {
-  "at": "2027-01-01T10:39:38+00:00",
+  "at": "2027-01-01T10:41:42+00:00",
   "raw": {
    "latitude": -31.95079,
    "longitude": 115.807236,
-   "generationtime_ms": 0.21576881408691406,
+   "generationtime_ms": 0.4634857177734375,
    "utc_offset_seconds": 28800,
    "timezone": "Australia/Perth",
    "timezone_abbreviation": "GMT+8",
