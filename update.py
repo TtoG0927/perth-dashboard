@@ -7,13 +7,16 @@ from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 PERTH = ZoneInfo("Australia/Perth")
-FEEDS = [("中央社", "https://feeds.feedburner.com/rsscna/intworld"),
-         ("RFI", "https://www.rfi.fr/tw/rss"),
-         ("Google 新聞", "https://news.google.com/rss/headlines/section/topic/WORLD?hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-         ("Google 新聞", "https://news.google.com/rss/search?q=%E5%9C%8B%E9%9A%9B+when:2d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"),
-         ("BBC 中文", "https://feeds.bbci.co.uk/zhongwen/trad/rss.xml")]
-# questions, oddities, photo and video items, opinion and round-ups are not "big news"
-SKIP = re.compile(r"[?？]|奇聞|影／|圖／|影音|懶人包|專欄|評論|觀點|社論|星座|網友|回顧|早報|晚報|一次看|為何|如何|什麼")
+FEEDS = [("BBC", "https://feeds.bbci.co.uk/news/world/rss.xml"),
+         ("The Guardian", "https://www.theguardian.com/world/rss"),
+         ("Al Jazeera", "https://www.aljazeera.com/xml/rss/all.xml"),
+         ("NPR", "https://feeds.npr.org/1004/rss.xml"),
+         ("ABC News", "https://www.abc.net.au/news/feed/51120/rss.xml"),
+         ("Sky News", "https://feeds.skynews.com/feeds/rss/world.xml"),
+         ("DW", "https://rss.dw.com/rdf/rss-en-world")]
+# questions, features, live pages, video, opinion and sport are not "big news"
+SKIP = re.compile(r"\?|\b(how|why|what|watch|video|live|podcast|opinion|quiz|pictures|photos|review|analysis|explained|football|cricket|list of|key events|year in)\b", re.I)
+COMMON = set("after says said over with from that this have been will their more than into amid about year years new people first against could world news as is are was were the and for but not his her its who".split())
 
 
 def closes(symbol, zone):
@@ -46,28 +49,28 @@ def parse(xml, name, day):
         source, body = text(it.findtext("source")) or name, text(it.findtext("description"))
         if title.endswith(" - " + source):
             title = title[:-len(" - " + source)]
-        title = re.split(r"\s*[|｜]\s*", title)[0]
-        if len(title) < 8 or SKIP.search(title):
+        if len(title) < 15 or SKIP.search(title):
             continue
-        if name.startswith("Google"):
-            body = ""  # Google's description only repeats the headlines
-        items.append({"title": title[:44], "text": body[:46] + ("…" if len(body) > 46 else ""), "source": source[:30], "url": link})
+        items.append({"title": cut(title, 110), "text": cut(body, 130), "source": name, "url": link})
     return items
 
 
+def cut(t, n):
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(",;:. ") + "…"
+
+
 def pairs(title):
-    t = re.sub(r"[\W_]+", "", title)
-    return {t[i:i + 2] for i in range(len(t) - 1)}
+    return {w[:6] for w in re.findall(r"[a-z]{3,}", title.lower()) if w not in COMMON}
 
 
-def pick(items, n=5):
+def pick(items, n=2):
     """Most widely reported first: score a story by how many outlets carry a similar headline, one item per story."""
     sets = [pairs(i["title"]) for i in items]
-    alike = lambda a, b: len(sets[a] & sets[b]) >= 3
+    alike = lambda a, b: len(sets[a] & sets[b]) >= 2
     score = [len({items[b]["source"] for b in range(len(items)) if alike(a, b)}) for a in range(len(items))]
     chosen = []
     for a in sorted(range(len(items)), key=lambda a: (-score[a], not items[a]["text"], a)):
-        if not any(len(sets[a] & sets[b]) >= 2 for b in chosen):
+        if not any(len(sets[a] & sets[b]) >= 1 for b in chosen):
             chosen.append(a)
         if len(chosen) == n:
             break
@@ -87,7 +90,7 @@ def news():
             print("feed failed:", name, e, file=sys.stderr)
     if not got:
         raise ValueError("no headlines dated " + day.isoformat())
-    return {"date": day.isoformat(), "items": pick(got)}
+    return {"date": day.isoformat(), "lang": "en", "items": pick(got)}
 
 
 WEATHER = ("https://api.open-meteo.com/v1/forecast?latitude=-31.9523&longitude=115.8613"
@@ -111,7 +114,7 @@ def main():
         data = json.load(f)
     jobs = {"weather": weather, "asx": lambda: closes("^AXJO", "Australia/Sydney"), "market": lambda: closes("^GSPC", "America/New_York")}
     yesterday = (dt.datetime.now(PERTH).date() - dt.timedelta(days=1)).isoformat()
-    if data["news"]["date"] != yesterday or len(data["news"]["items"]) < 5:
+    if data["news"]["date"] != yesterday or data["news"].get("lang") != "en" or len(data["news"]["items"]) < 2:
         jobs["news"] = news
     else:  # nothing to save, but log whether the feeds still work
         try:

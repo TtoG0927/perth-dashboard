@@ -10,11 +10,11 @@
 /* Frutiger Aero, one palette in both themes. iPadOS 15 Safari on an old GPU: no backdrop-filter, no light-dark(), no animation */
 :root{--ink:#06345c;--soft:#1b4a6c;--line:rgba(255,255,255,.85);--blue:#0a7fd0;--green:#3f9e10}
 *{box-sizing:border-box;min-width:0;min-height:0}
-html,body{height:100%;margin:0;overflow:hidden}
-body{color-scheme:light;background:#3db4ee;color:var(--ink);font:16px/1.4 "Istok Web","Frutiger","Segoe UI","PingFang TC","Noto Sans TC",sans-serif}
-h2{font-size:17px;line-height:1.3;margin:0}small{font-size:13px;color:var(--soft);font-weight:400}p{margin:0}
-.sky{position:fixed;top:0;left:0;width:100%;height:100%}
-main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:grid;gap:10px;grid-template-columns:258px minmax(0,1fr) 300px;grid-template-rows:auto auto minmax(0,1fr)}
+html{height:calc(100% + env(safe-area-inset-top,0px));background:#1f8213}body{height:100%;margin:0;overflow:hidden}
+body{color-scheme:light;color:var(--ink);font:16px/1.4 "Istok Web","Frutiger","Segoe UI","PingFang TC","Noto Sans TC",sans-serif}
+h2{font-size:20px;line-height:1.25;margin:0}small{font-size:15px;color:var(--soft);font-weight:400}p{margin:0}
+.sky{position:absolute;top:0;left:0;width:100%;height:100%}
+main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:grid;gap:10px;grid-template-columns:258px minmax(0,1fr) 336px;grid-template-rows:auto auto minmax(0,1fr)}
 .g{position:relative;z-index:0;border-radius:18px;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(rgba(255,255,255,.62),rgba(235,248,255,.5) 45%,rgba(205,238,252,.46) 70%,rgba(255,255,255,.68));-webkit-backdrop-filter:blur(7px) saturate(1.35);backdrop-filter:blur(7px) saturate(1.35);box-shadow:0 6px 18px rgba(0,55,110,.38),inset 0 0 14px rgba(255,255,255,.75),inset 0 -10px 18px rgba(120,225,255,.35),inset 0 0 0 1px rgba(255,255,255,.35)}
 /* curved light reflection across the top of each pane, and a glow along its lower edge */
 .g::before{content:"";position:absolute;z-index:-1;left:3px;right:3px;top:3px;height:46%;max-height:120px;border-radius:15px 15px 50% 50%/15px 15px 26px 26px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.18));pointer-events:none}
@@ -39,60 +39,59 @@ main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:gr
 <main>
 <style>
 .cal::before{top:46px}.cal{grid-row:1/4;display:flex;flex-direction:column;text-align:center;overflow:hidden}
-.top{display:flex;justify-content:space-between;padding:10px 16px;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(#7fd0fa,#2a9be6 48%,#0a74c6 52%,#28a9ee);text-shadow:0 1px 2px #044a86}
-#day{font-size:158px;font-weight:700;line-height:1.12;background:linear-gradient(#29aef2,#0a6fc2 50%,#064a92 54%,#1284d6);-webkit-background-clip:text;background-clip:text;color:transparent}
-#lunar{font-size:31px;font-weight:700;line-height:1.2}#gz{font-size:15px;padding:3px 8px 10px;color:var(--soft)}
+.top{display:flex;justify-content:space-between;padding:10px 16px;font-weight:700;font-size:21px;color:#fff;background:linear-gradient(#7fd0fa,#2a9be6 48%,#0a74c6 52%,#28a9ee);text-shadow:0 1px 2px #044a86}
+#day{font-size:150px;font-weight:700;line-height:1.08;background:linear-gradient(#29aef2,#0a6fc2 50%,#064a92 54%,#1284d6);-webkit-background-clip:text;background-clip:text;color:transparent}
+#lunar{font-size:36px;font-weight:700;line-height:1.2}#gz{font-size:17px;padding:3px 8px 10px;color:var(--soft)}
 .yj{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;padding:0 10px 10px}
-.yj>div{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:10px 6px}
+.yj>div{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:8px 2px}
 .yj b{display:block;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;font-size:25px;line-height:48px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#57b51c,#2f8a08 50%,#8fe03a);box-shadow:0 2px 5px rgba(0,50,90,.45)}
 .yj div+div b{background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#e0442c,#b01a10 50%,#ff8a5c)}
-.yj p{font-size:15px;line-height:1.5}
+.yj p{font-size:20px;line-height:1.42}.yj p i{font-style:normal;white-space:nowrap}
 </style>
 <section class="g cal" aria-label="農民曆"><div class="top"><span id="ym"></span><span id="wd"></span></div>
 <div id="day"></div><div id="lunar">載入農曆中</div><div id="gz"></div>
 <div class="yj"><div><b>宜</b><p id="yi"></p></div><div><b>忌</b><p id="ji"></p></div></div></section>
 <style>
 .ck{display:flex;align-items:center;justify-content:center}
-#clock{-webkit-filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wx{padding:8px 14px}
+#clock{font-size:146px!important;-webkit-filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wx{padding:8px 14px 10px}
 .t{display:flex;align-items:center}.t>*+*{margin-left:10px}.t>div:nth-child(2){flex:1}
-#temp{font-size:44px;font-weight:700;line-height:1.2;white-space:nowrap}#cond{font-weight:700;line-height:1.25}
-.t small{display:block;line-height:1.25}
-button{font:700 15px/1 inherit;font-family:inherit;min-height:44px;padding:0 13px;border:1px solid #2b7a06;border-radius:22px;color:#fff;text-shadow:0 1px 2px #1d5502;background:linear-gradient(#a5e25a,#55ae1c 48%,#2f8806 52%,#62c022);box-shadow:0 2px 4px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}
+#temp{font-size:50px;font-weight:700;line-height:1.15;white-space:nowrap}#cond{font-weight:700;font-size:19px;line-height:1.25}
+.t small{display:block;line-height:1.25;font-size:14px}
+button{font:700 17px/1 inherit;font-family:inherit;min-height:44px;padding:0 13px;border:1px solid #2b7a06;border-radius:22px;color:#fff;text-shadow:0 1px 2px #1d5502;background:linear-gradient(#a5e25a,#55ae1c 48%,#2f8806 52%,#62c022);box-shadow:0 2px 4px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}
 button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disabled{opacity:.7}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px;color:var(--soft);margin-top:5px;white-space:nowrap}
-.three b{display:block;font-size:17px;line-height:1.25;color:var(--ink)}#days{border-top:1px solid var(--line);padding-top:5px}#days b{font-size:14px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:15px;color:var(--soft);margin-top:4px;white-space:nowrap}
+.three b{display:block;font-size:23px;line-height:1.2;color:var(--ink)}#days{border-top:1.5px solid var(--line);padding-top:4px}#days b{font-size:18px}
 </style>
 <section class="g ck"><div id="clock" role="timer">--:--</div></section>
 <section class="g wx"><div class="t"><div id="temp">--°</div><div><div id="cond">伯斯天氣</div><small id="wat"></small></div><button id="go" type="button">更新</button></div>
-<div class="three"><span>體感溫度<b id="feel">--</b></span><span>日照指數 UV<b id="uv">--</b></span><span>降雨機會<b id="rain">--</b></span></div>
+<div class="three"><span>體感溫度<b id="feel">--</b></span><span>日照 UV<b id="uv">--</b></span><span>降雨機會<b id="rain">--</b></span></div>
 <div class="three" id="days"></div></section>
 <style>
-.tr{grid-column:2/4;display:flex;align-items:center;padding:7px 14px}.tr>*+*{margin-left:18px}
-.tr h2{flex:0 0 190px}.tr h2 small{display:block;white-space:pre-line;line-height:1.3}
-#next{display:flex;align-items:center;flex:1;justify-content:space-between}
-#next span{font-size:13px;line-height:1.2;color:var(--soft);white-space:nowrap;text-align:center}#next b{display:block;font-size:25px;line-height:1.15;color:var(--ink)}
-#next span:first-child{color:#fff;padding:5px 18px 7px;border-radius:26px;border:1px solid #06569b;text-shadow:0 1px 2px #033a6e;background:linear-gradient(#5fbdf4,#1c84d4 48%,#0661b0 52%,#1785d6);box-shadow:0 2px 5px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}#next span:first-child b{color:#fff;font-size:30px}
+.mk{grid-column:2/4;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;height:238px}
+.c{display:flex;flex-direction:column;padding:8px 14px 8px}
+.c .l{display:flex;align-items:baseline;justify-content:space-between;white-space:nowrap}
+.c .v{font-size:31px;font-weight:700;line-height:1.2}.c .g2{font-size:17px;font-weight:700}
+.c small{font-size:14px;line-height:1.25;white-space:nowrap}
+.c svg{width:100%;flex:1;height:0;display:block;touch-action:pan-y}.c text{font-size:14px;fill:var(--soft)}
 </style>
-<section class="g tr"><h2>Mandurah 站開出<small id="tt"></small></h2><div id="next"></div></section>
+<section class="mk"><div class="g c" id="asx"><h2>ASX 200</h2><div class="l"><span class="v">--</span><span class="g2"></span></div><svg role="img" aria-label="ASX 200"></svg><small></small></div><div class="g c" id="sp"><h2>S&amp;P 500</h2><div class="l"><span class="v">--</span><span class="g2"></span></div><svg role="img" aria-label="S&amp;P 500"></svg><small></small></div><div class="g c" id="house"><h2>西澳樓價中位數</h2><div class="l"><span class="v">--</span><span class="g2"></span></div><svg role="img" aria-label="西澳樓價中位數"></svg><small></small></div></section>
 <style>
-.low{grid-column:2/4;display:grid;grid-template-columns:minmax(0,54fr) minmax(0,46fr);grid-template-rows:minmax(0,1fr);gap:10px}
-.nw{padding:8px 14px;display:flex;flex-direction:column}
+.low{grid-column:2/4;display:grid;grid-template-columns:minmax(0,1fr) 336px;grid-template-rows:minmax(0,1fr);gap:10px}
+.nw{padding:10px 16px;display:flex;flex-direction:column;overflow:hidden}
 #news{list-style:none;margin:0;padding:0;flex:1;display:flex;flex-direction:column;justify-content:space-around}
-#news li{padding:4px 0;border-top:1px solid var(--line)}
-#news a{color:inherit;text-decoration:none;display:block}#news strong{display:block;font-size:16px;line-height:1.35}
-#news li span{font-size:13px;line-height:1.4;color:var(--soft);display:block}#news em{font-style:normal}
-.mk{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:8px}
-.c{display:grid;grid-template-columns:122px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:8px;padding:6px 12px;align-items:center}
-.c h2{font-size:15px}.c .v{font-size:23px;font-weight:700;line-height:1.2;white-space:nowrap}.c .g2{font-size:13px;font-weight:700;white-space:nowrap}.c small{display:block;line-height:1.25}
-.c svg{width:100%;height:100%;max-height:150px;display:block;touch-action:pan-y}.c text{font-size:13px;fill:var(--soft)}
+#news li+li{border-top:1.5px solid var(--line);padding-top:6px}
+#news a{color:inherit;text-decoration:none;display:block}
+#news strong,#news li span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#news strong{font-size:20px;line-height:1.22}#news li span{font-size:16px;line-height:1.3;color:var(--soft)}#news em{font-style:normal;font-weight:700}
+.tr{padding:10px 16px;display:flex;flex-direction:column}
+.tr h2 small{display:block;white-space:pre-line;line-height:1.3}
+#next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;align-content:space-evenly}
+#next span{font-size:15px;line-height:1.2;color:var(--soft);white-space:nowrap;text-align:center}#next b{display:block;font-size:28px;line-height:1.15;color:var(--ink)}
+#next span:first-child{grid-column:1/4;display:flex;align-items:center;justify-content:space-evenly;font-size:20px;font-weight:700;color:#fff;padding:3px 12px 5px;border-radius:32px;border:1px solid #06569b;text-shadow:0 1px 2px #033a6e;background:linear-gradient(#5fbdf4,#1c84d4 48%,#0661b0 52%,#1785d6);box-shadow:0 2px 5px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}#next span:first-child b{color:#fff;font-size:42px}
 </style>
 <div class="low"><section class="g nw"><h2>昨日世界大事 <small id="nd"></small></h2><ol id="news"><li><span>等待新聞資料</span></li></ol></section>
-<section class="mk">
-<div class="g c" id="asx"><div><h2>ASX 200</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="ASX 200"></svg></div>
-<div class="g c" id="sp"><div><h2>S&amp;P 500</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="S&amp;P 500"></svg></div>
-<div class="g c" id="house"><div><h2>西澳樓價中位數</h2><div class="v">--</div><div class="g2"></div><small></small></div><svg role="img" aria-label="西澳樓價中位數"></svg></div>
-</section></div>
+<section class="g tr"><h2>Mandurah 站開出<small id="tt"></small></h2><div id="next"></div></section></div>
 </main>
 <a class="src" href="https://open-meteo.com/">天氣：Open-Meteo</a>
 
@@ -114,8 +113,8 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     }
     put("lunar", a[2] + (a[6] ? " " + a[6] : ""));
     put("gz", a[0] + "年(" + a[1] + ") " + a[3] + "日 " + a[7]);
-    put("yi", few(a[4]));
-    put("ji", few(a[5]));
+    $("yi").innerHTML = few(a[4]).split(" ").map((x) => "<i>" + x + "</i>").join(" ");
+    $("ji").innerHTML = few(a[5]).split(" ").map((x) => "<i>" + x + "</i>").join(" ");
   }, age2 = function() {
     if (!wx) return;
     const t = Date.parse(wx.at), d = perth(t), old = Date.now() - t > 576e5;
@@ -150,14 +149,14 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
         if (t >= k * 6e4) o.push(t);
       });
     }
-    put("tt", "往 Perth，約 53 分鐘車程\n" + TN[kind(new Date(day))]);
-    $("next").innerHTML = o.slice(0, 5).map((t) => {
+    put("tt", "往 Perth 約 53 分鐘，" + TN[kind(new Date(day))]);
+    $("next").innerHTML = o.slice(0, 4).map((t) => {
       const d = new Date(t), n = Math.round(t / 6e4 - k);
       return "<span><b>".concat(p2(d.getUTCHours()), ":").concat(p2(d.getUTCMinutes()), "</b>").concat(n < 1 ? "即將開出" : n < 60 ? n + " 分鐘後" : Math.floor(n / 60) + "時" + n % 60 + "分後", "</span>");
     }).join("");
   }, news2 = function(v) {
     put("nd", md(v.date));
-    $("news").innerHTML = (v.items || []).slice(0, 5).map((n) => {
+    $("news").innerHTML = (v.items || []).slice(0, 2).map((n) => {
       const b = "<strong>".concat(esc(n.title), "</strong><span>").concat(esc(n.text), " <em>").concat(esc(n.source), "</em></span>");
       return "<li>" + (/^https:\/\//.test(n.url) ? '<a href="'.concat(esc(n.url), '" target="_blank" rel="noopener">').concat(b, "</a>") : b) + "</li>";
     }).join("");
@@ -172,7 +171,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
       box.querySelector(k).textContent = z;
     };
     t(".v", c.f(v[i]));
-    t(".g2", i ? (q < 0 ? "▼ " : q > 0 ? "▲ " : "") + Math.abs(q / v[i - 1] * 100).toFixed(2) + "%" + (id === "house" ? " 按月" : "") : "");
+    t(".g2", i ? (q < 0 ? "▼ " : q > 0 ? "▲ " : "") + Math.abs(q / v[i - 1] * 100).toFixed(2) + "%" + (id === "house" ? "" : "") : "");
     t("small", c.l(rows2[i].d) + (id === "house" ? " " + c.n : c.n));
     s.setAttribute("aria-label", "由 ".concat(c.l(rows2[0].d), " ").concat(c.f(v[0]), " 到 ").concat(c.l(rows2[n - 1].d), " ").concat(c.f(v[n - 1])));
   }, fit2 = function() {
@@ -213,7 +212,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     return +a[1] + "月" + +a[2] + "日";
   };
   let alm = null, shown = "", wx = null, rows = [], pick = -1;
-  const few = (s) => s.split(" ").slice(0, 20).join(" ");
+  const few = (s) => s.split(" ").slice(0, 22).join(" ");
   const uvn = (u) => u >= 11 ? "極高" : u >= 8 ? "甚高" : u >= 6 ? "高" : u >= 3 ? "中等" : "低";
   const ok = (x) => x !== null && x !== "" && isFinite(x);
   const M = (t) => {
@@ -241,14 +240,14 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     const w = d.getUTCDay();
     return HOL.includes(key(d)) || !w ? "sun" : w === 6 ? "sat" : w === 5 ? "fri" : "wk";
   };
-  const TT = { sun, sat, wk, fri: [...wk, ...owl] }, TN = { sun: "星期日及假期班次", sat: "星期六班次", wk: "平日班次", fri: "平日班次" };
+  const TT = { sun, sat, wk, fri: [...wk, ...owl] }, TN = { sun: "假日班次", sat: "週六班次", wk: "平日班次", fri: "平日班次" };
   let tm = "";
   const num = (n) => n.toLocaleString("en-AU", { minimumFractionDigits: 1, maximumFractionDigits: 1 }), usd = (n) => "$" + Math.round(n).toLocaleString("en-AU");
   const ym = (s) => {
     const a = s.split("-");
     return a[0] + "年" + +a[1] + "月";
   };
-  const C = { asx: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, sp: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, house: { f: usd, l: ym, n: "大伯斯獨立屋", a: (v) => Math.round(v / 1e3) + "K" } };
+  const C = { asx: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, sp: { f: num, l: md, n: "收市", a: (v) => Math.round(v) }, house: { f: usd, l: ym, n: "大伯斯獨立屋 (按月)", a: (v) => Math.round(v / 1e3) + "K" } };
   const clean = (r) => (r || []).map((r2) => ({ d: String(r2.d).replace(/[^\d-]/g, ""), c: +r2.c })).filter((r2) => r2.c > 0).sort((a, b) => a.d < b.d ? -1 : 1);
   const ser = (id, n) => (v) => {
     C[id].rows = clean(v.rows).slice(-n);
