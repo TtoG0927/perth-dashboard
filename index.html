@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>伯斯日曆鐘</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="日曆鐘">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Istok+Web:wght@400;700&display=swap">
 <style>
 /* Frutiger Aero, one palette in both themes. iPadOS 15 Safari on an old GPU: no backdrop-filter, no light-dark(), no animation */
-:root{--ink:#06345c;--soft:#33617f;--line:#b4d6e6;--blue:#0a7fd0;--green:#3f9e10}
+:root{--ink:#06345c;--soft:#1b4a6c;--line:rgba(255,255,255,.85);--blue:#0a7fd0;--green:#3f9e10}
 *{box-sizing:border-box;min-width:0;min-height:0}
 html,body{height:100%;margin:0;overflow:hidden}
 body{color-scheme:light;background:#3db4ee;color:var(--ink);font:16px/1.4 "Istok Web","Frutiger","Segoe UI","PingFang TC","Noto Sans TC",sans-serif}
 h2{font-size:17px;line-height:1.3;margin:0}small{font-size:13px;color:var(--soft);font-weight:400}p{margin:0}
 .sky{position:fixed;top:0;left:0;width:100%;height:100%}
 main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:grid;gap:10px;grid-template-columns:258px minmax(0,1fr) 300px;grid-template-rows:auto auto minmax(0,1fr)}
-.g{position:relative;border-radius:16px;border:1px solid #fff;background:linear-gradient(rgba(255,255,255,.95),rgba(232,247,255,.9) 46%,rgba(210,238,251,.9) 50%,rgba(240,252,255,.92));box-shadow:0 3px 12px rgba(0,60,110,.35),inset 0 0 0 1px rgba(255,255,255,.7)}
+.g{position:relative;z-index:0;border-radius:18px;border:1.5px solid rgba(255,255,255,.95);background:linear-gradient(rgba(255,255,255,.62),rgba(235,248,255,.5) 45%,rgba(205,238,252,.46) 70%,rgba(255,255,255,.68));-webkit-backdrop-filter:blur(7px) saturate(1.35);backdrop-filter:blur(7px) saturate(1.35);box-shadow:0 6px 18px rgba(0,55,110,.38),inset 0 0 14px rgba(255,255,255,.75),inset 0 -10px 18px rgba(120,225,255,.35),inset 0 0 0 1px rgba(255,255,255,.35)}
+/* curved light reflection across the top of each pane, and a glow along its lower edge */
+.g::before{content:"";position:absolute;z-index:-1;left:3px;right:3px;top:3px;height:46%;max-height:120px;border-radius:15px 15px 50% 50%/15px 15px 26px 26px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,.18));pointer-events:none}
+.g::after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:3px;height:16px;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%);pointer-events:none}
+.sai{position:fixed;top:0;height:env(safe-area-inset-top,0px);width:0;visibility:hidden}
 .src{position:fixed;right:14px;bottom:0;font-size:9px;line-height:11px;color:#fff;text-decoration:none;text-shadow:0 1px 1px #063}
 </style></head><body>
 <svg class="sky" viewBox="0 0 1024 704" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
@@ -30,14 +35,15 @@ main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:gr
 <g fill="#fff" opacity=".8"><path d="M20 210q-4-34 34-32 12-40 58-26 30-24 56 8 44-4 40 34 24 4 20 16z"/><path d="M780 250q-2-30 34-28 16-38 62-22 34-16 52 14 40-2 36 36z"/></g>
 <path fill="url(#h1)" d="M0 470Q240 350 520 470T1024 420V704H0z"/><path fill="url(#w)" d="M330 560Q600 490 1024 540V704H240z"/><path fill="#fff" opacity=".45" d="M420 556q260-38 604-8v6q-330-26-604 2z"/>
 <path fill="url(#h2)" d="M0 540Q260 500 470 640T1024 640V704H0z"/><use href="#b" transform="translate(318 40) scale(0.5)"/><use href="#b" transform="translate(985 250) scale(0.75)"/><use href="#b" transform="translate(40 600) scale(0.9)"/><use href="#b" transform="translate(300 655) scale(0.45)"/><use href="#b" transform="translate(700 668) scale(0.6)"/><use href="#b" transform="translate(1000 600) scale(1.1)"/><use href="#b" transform="translate(520 10) scale(0.35)"/><use href="#b" transform="translate(14 300) scale(0.4)"/></svg>
+<div class="sai"></div>
 <main>
 <style>
-.cal{grid-row:1/4;display:flex;flex-direction:column;text-align:center;overflow:hidden}
+.cal::before{top:46px}.cal{grid-row:1/4;display:flex;flex-direction:column;text-align:center;overflow:hidden}
 .top{display:flex;justify-content:space-between;padding:10px 16px;font-weight:700;font-size:18px;color:#fff;background:linear-gradient(#7fd0fa,#2a9be6 48%,#0a74c6 52%,#28a9ee);text-shadow:0 1px 2px #044a86}
 #day{font-size:158px;font-weight:700;line-height:1.12;background:linear-gradient(#29aef2,#0a6fc2 50%,#064a92 54%,#1284d6);-webkit-background-clip:text;background-clip:text;color:transparent}
 #lunar{font-size:31px;font-weight:700;line-height:1.2}#gz{font-size:15px;padding:3px 8px 10px;color:var(--soft)}
 .yj{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1;padding:0 10px 10px}
-.yj>div{background:rgba(255,255,255,.72);border-radius:12px;padding:10px 6px}
+.yj>div{background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.36));border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:10px 6px}
 .yj b{display:block;width:48px;height:48px;margin:0 auto 6px;border-radius:50%;font-size:25px;line-height:48px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#57b51c,#2f8a08 50%,#8fe03a);box-shadow:0 2px 5px rgba(0,50,90,.45)}
 .yj div+div b{background:radial-gradient(ellipse at 50% 12%,rgba(255,255,255,.9),rgba(255,255,255,.12) 48%,transparent 50%),linear-gradient(#e0442c,#b01a10 50%,#ff8a5c)}
 .yj p{font-size:15px;line-height:1.5}
@@ -47,7 +53,7 @@ main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:gr
 <div class="yj"><div><b>宜</b><p id="yi"></p></div><div><b>忌</b><p id="ji"></p></div></div></section>
 <style>
 .ck{display:flex;align-items:center;justify-content:center}
-#clock{font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#clock{-webkit-filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wx{padding:8px 14px}
 .t{display:flex;align-items:center}.t>*+*{margin-left:10px}.t>div:nth-child(2){flex:1}
 #temp{font-size:44px;font-weight:700;line-height:1.2;white-space:nowrap}#cond{font-weight:700;line-height:1.25}
@@ -170,10 +176,10 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     t("small", c.l(rows2[i].d) + (id === "house" ? " " + c.n : c.n));
     s.setAttribute("aria-label", "由 ".concat(c.l(rows2[0].d), " ").concat(c.f(v[0]), " 到 ").concat(c.l(rows2[n - 1].d), " ").concat(c.f(v[n - 1])));
   }, fit2 = function() {
-    const W2 = innerWidth, H = innerHeight, k = Math.min(W2 / 1024, H / 690), m = document.querySelector("main"), h = Math.min(H / k, 800);
+    const sai = document.querySelector(".sai").offsetHeight, W2 = innerWidth, H = innerHeight - sai, k = Math.min(W2 / 1024, H / 690), m = document.querySelector("main"), h = Math.min(H / k, 800);
     m.style.width = W2 / k + "px";
     m.style.height = h + "px";
-    m.style.transform = "translateY(".concat(Math.max(0, (H - h * k) / 2), "px) scale(").concat(k, ")");
+    m.style.transform = "translateY(".concat(sai + Math.max(0, (H - h * k) / 2), "px) scale(").concat(k, ")");
   }, refresh2 = function() {
     if (busy) return;
     busy = true;
