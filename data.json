@@ -1,19 +1,19 @@
 {
  "news": {
   "date": "2026-12-31",
-  "topic": "econ",
+  "topic": "economy",
   "items": [
    {
-    "title": "Trump signs legislation to ban Chinese cars from US market",
-    "text": "The measure, one of the biggest motor industry actions by Washington in decades, follows concerns about national security and…",
-    "source": "BBC",
-    "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss"
+    "title": "US housing market is in a slump – and next year might not be much better",
+    "text": "‘Toxic combination’ of high mortgage rates, high house prices and weak sales have caused pain – will the new Congress act? It’s…",
+    "source": "The Guardian",
+    "url": "https://www.theguardian.com/business/2026/dec/31/us-housing-market-slump"
    },
    {
-    "title": "Burnham’s ‘growth in every postcode’ goal will fail unless less is spent in London, says thinktank",
-    "text": "London receives four times more investment per person from public financial institutions than West Midlands, research by Demos…",
+    "title": "Fed officials see further rate hikes amid US inflation concern, minutes show",
+    "text": "‘Almost all’ policymakers suggest further rate increases to come – and some open to more than quarter-point rises Nearly all US…",
     "source": "The Guardian",
-    "url": "https://www.theguardian.com/politics/2026/dec/31/growth-in-every-postcode-demands-investment-outside-london-report"
+    "url": "https://www.theguardian.com/business/2026/dec/30/federal-reserve-us-interest-rates-inflation"
    }
   ]
  },
@@ -261,13 +261,13 @@
    }
   ]
  },
- "at": "2027-01-01T18:41+08:00",
+ "at": "2027-01-01T18:42+08:00",
  "weather": {
-  "at": "2027-01-01T10:41:42+00:00",
+  "at": "2027-01-01T10:42:34+00:00",
   "raw": {
    "latitude": -31.95079,
    "longitude": 115.807236,
-   "generationtime_ms": 0.4634857177734375,
+   "generationtime_ms": 0.3178119659423828,
    "utc_offset_seconds": 28800,
    "timezone": "Australia/Perth",
    "timezone_abbreviation": "GMT+8",
