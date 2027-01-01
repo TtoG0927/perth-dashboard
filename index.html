@@ -53,8 +53,10 @@ main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:gr
 <div class="dt"><div id="day"></div><div><div id="lunar">載入中</div><div id="gz"></div></div></div>
 <div class="yj"><div><b>宜</b><p id="yi"></p></div><div><b>忌</b><p id="ji"></p></div></div></section>
 <style>
-.ck{display:flex;align-items:center;justify-content:center}
-#clock{font-size:134px!important;-webkit-filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ck{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:8px 10px 2px}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;text-align:center;font-size:18px;font-weight:700;line-height:32px;color:var(--soft)}
+#week .on{color:#fff;border-radius:17px;font-size:20px;text-shadow:0 1px 2px #1d5502;background:linear-gradient(#a5e25a,#55ae1c 48%,#2f8806 52%,#62c022);box-shadow:0 2px 4px rgba(0,50,90,.4),inset 0 1px 0 rgba(255,255,255,.8)}
+#clock{font-size:128px!important;-webkit-filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));filter:drop-shadow(0 2px 1px rgba(255,255,255,.9)) drop-shadow(0 4px 5px rgba(0,60,120,.3));font-size:160px;font-weight:700;line-height:1.1;letter-spacing:-4px;white-space:nowrap;background:linear-gradient(#35b6f5 15%,#0b72c5 50%,#053f80 53%,#1690e0 88%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wx{padding:8px 14px 10px}
 .t{display:flex;align-items:center}.t>*+*{margin-left:10px}.t>div:nth-child(2){flex:1}
 #temp{font-size:50px;font-weight:700;line-height:1.15;white-space:nowrap}#cond{font-weight:700;font-size:19px;line-height:1.25}
@@ -64,7 +66,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:15px;color:var(--soft);margin-top:4px;white-space:nowrap}
 .three b{display:block;font-size:23px;line-height:1.2;color:var(--ink)}#days{border-top:1.5px solid var(--line);padding-top:4px}#days b{font-size:18px}
 </style>
-<section class="g ck"><div id="clock" role="timer">--:--</div></section>
+<section class="g ck"><div id="week"></div><div id="clock" role="timer">--:--</div></section>
 <section class="g wx"><div class="t"><div id="temp">--°</div><div><div id="cond">伯斯天氣</div><small id="wat"></small></div><button id="go" type="button">更新</button></div>
 <div class="three"><span>體感溫度<b id="feel">--</b></span><span>日照 UV<b id="uv">--</b></span><span>降雨機會<b id="rain">--</b></span></div>
 <div class="three" id="days"></div></section>
@@ -101,6 +103,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     const k = key(d);
     if (shown === k + !!alm) return;
     shown = k + !!alm;
+    $("week").innerHTML = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((x, i) => "<span" + (i === (d.getUTCDay() + 6) % 7 ? ' class="on" aria-current="date"' : "") + ">" + x + "</span>").join("");
     put("ym", d.getUTCFullYear() + "年" + (d.getUTCMonth() + 1) + "月");
     put("wd", "星期" + W[d.getUTCDay()]);
     put("day", String(d.getUTCDate()));
