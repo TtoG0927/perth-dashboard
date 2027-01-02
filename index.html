@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Serif+TC:wght@500;700;900&display=swap">
 <style>
-/* Classic steampunk: brass frames, rivets, parchment, dark wood, a glowing tube clock. Static on purpose, for an old iPad */
+/* Classic steampunk: brass frames, rivets, parchment, dark wood, a glowing tube clock. Only the clock gears move, for an old iPad */
 :root{--ink:#2c1808;--soft:#5c3a1a;--line:rgba(105,62,20,.5);--blue:#8f2f12;--brass:linear-gradient(135deg,#f8e3a0,#b9842f 22%,#7d5118 45%,#e2b65c 62%,#8a5a1c 82%,#f0d083)}
 *{box-sizing:border-box;min-width:0;min-height:0}
 html{height:calc(100% + env(safe-area-inset-top,0px));background:#1e0f06}body{height:100%;margin:0;overflow:hidden}
@@ -47,7 +47,11 @@ main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:gr
 <div class="dt"><div id="day"></div><div><div id="lunar">載入中</div><div id="gz"></div></div></div>
 <div class="yj"><div><b>宜</b><p id="yi"></p></div><div><b>忌</b><p id="ji"></p></div></div></section>
 <style>
-.ck{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:4px 8px 2px;background:radial-gradient(ellipse at 50% 60%,#3c1e0a,#120803 78%) padding-box,var(--brass) border-box}.ck .cog{opacity:.34}
+.ck{display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:4px 8px 2px;background:radial-gradient(ellipse at 50% 60%,#3c1e0a,#120803 78%) padding-box,var(--brass) border-box}
+.ck .cog svg{position:absolute;width:208px;height:208px;opacity:.38;will-change:transform;-webkit-animation:cw 120s linear infinite;animation:cw 120s linear infinite}
+.ck .cog .t16{-webkit-animation:ccw 80s linear infinite;animation:ccw 80s linear infinite}.ck .cog .c{-webkit-animation-name:cw3;animation-name:cw3}
+@keyframes cw{from{transform:rotate(0)}to{transform:rotate(360deg)}}@keyframes cw3{from{transform:rotate(5.3deg)}to{transform:rotate(365.3deg)}}@keyframes ccw{from{transform:rotate(12.33deg)}to{transform:rotate(-347.67deg)}}
+@media(prefers-reduced-motion:reduce){.ck .cog svg{-webkit-animation:none!important;animation:none!important}}
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;text-align:center;font-size:18px;font-weight:700;line-height:30px;color:#d9b36a}
 #week .on{color:#2c1505;border-radius:6px;font-size:19px;font-weight:900;background:linear-gradient(#fbe7a8,#c8933a 55%,#9a681f);box-shadow:0 0 9px rgba(255,170,60,.55),inset 0 0 0 1px #6b430f}
 #clock{font-size:124px;font-weight:700;line-height:1;padding-bottom:16px;white-space:nowrap;color:#ffc46b;text-shadow:0 0 4px #ff9a2e,0 0 16px rgba(255,120,20,.85),0 0 38px rgba(255,90,0,.55)}
@@ -60,7 +64,7 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:15px;color:var(--soft);margin-top:4px;white-space:nowrap}
 .three b{display:block;font-size:23px;line-height:1.2;color:var(--ink)}#days{border-top:1.5px solid var(--line);padding-top:4px}#days b{font-size:18px}
 </style>
-<section class="g ck"><svg class="cog" viewBox="0 0 360 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#g1" transform="translate(70 120)"/><use href="#g2" transform="translate(206 52) rotate(11)"/><use href="#g1" transform="translate(316 142) rotate(4)"/></svg><div id="week"></div><div id="clock" role="timer">--:--</div></section>
+<section class="g ck"><div class="cog" aria-hidden="true"><svg class="t24" viewBox="-104 -104 208 208" style="left:-38px;top:14px"><use href="#g1"/></svg><svg class="t16" viewBox="-104 -104 208 208" style="left:98px;top:-54px"><use href="#g2"/></svg><svg class="t24 c" viewBox="-104 -104 208 208" style="left:214px;top:42px"><use href="#g1"/></svg></div><div id="week"></div><div id="clock" role="timer">--:--</div></section>
 <section class="g wx"><div class="t"><div id="temp">--°</div><div><div id="cond">伯斯天氣</div><small id="wat"></small></div><button id="go" type="button">更新</button></div>
 <div class="three"><span>體感溫度<b id="feel">--</b></span><span>日照 UV<b id="uv">--</b></span><span>降雨機會<b id="rain">--</b></span></div>
 <div class="three" id="days"></div></section>
