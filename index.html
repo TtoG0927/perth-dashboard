@@ -27,16 +27,27 @@ main{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:gr
 #wk{position:absolute;top:0;left:0;transform-origin:0 0;padding:12px;display:flex;flex-direction:column;gap:10px}
 #wk button{font:inherit;font-weight:700;color:#3a1d08;height:48px;min-width:58px;padding:0 14px;border:0;border-radius:24px;background:var(--brass);box-shadow:0 2px 5px rgba(0,0,0,.6),inset 0 0 0 2px #6d4413;-webkit-appearance:none;touch-action:manipulation}
 #wk button:active{filter:brightness(.85)}
-.hd{display:flex;align-items:center;gap:12px;padding:7px 14px;flex:none}.hd b{font-size:30px;line-height:1.2;color:#7a2413}.hd time{margin-left:auto;font-size:34px;font-weight:900;line-height:1}
-.ds{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.hd{display:flex;align-items:center;gap:14px;padding:3px 10px;flex:none}.hd b{font-size:30px;line-height:1.2;color:#7a2413}.hd time{margin-left:auto;margin-right:6px;font-size:34px;font-weight:900;line-height:1}
+#wk .hd .ar{width:76px;padding:0}#wk .hd .ar svg{display:block;width:34px;height:26px;margin:auto}#wk .hd .ar:disabled{opacity:.35}
+.ds{flex:1;display:grid;grid-template-columns:62px repeat(7,minmax(0,1fr));gap:5px}
 .d{display:flex;flex-direction:column;overflow:hidden}
-.d h3{flex:none;display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:3px 8px 4px;font-size:17px;line-height:1.3;color:#f9e3a8;border-radius:6px 6px 0 0;border-bottom:3px solid #b9842f;background:linear-gradient(#57371c,#341c0b);text-shadow:0 1px 2px #000}
-.d h3 b{font-size:25px;font-weight:900;line-height:1.15}.d.on h3{background:linear-gradient(#9a301c,#5e160c)}
-.d ul{list-style:none;margin:0;padding:5px;flex:1;display:flex;flex-direction:column;gap:6px;overflow:hidden}
-.d li{border:1px solid #9a6a2b;border-left:6px solid var(--k);border-radius:6px;padding:5px 3px 6px 7px;background:rgba(255,246,216,.72);line-height:1.25}
-.d li.now{background:#7a2413;border-color:#4f130b;color:#fdeebf}.d li.now small,.d li.now i{color:#f6dca0}
-.d li i{display:block;font-style:normal;font-size:15.5px;color:var(--soft);white-space:nowrap;letter-spacing:-.2px}.d li b{display:block;font-size:21px;line-height:1.15}.d li small{display:block;word-break:keep-all;font-size:15.5px;line-height:1.25}
-.kor{--k:#2f6b4a}.cls{--k:#a8421c}.work{--k:#6f665a}.gym{--k:#1f6f86}.read{--k:#b9842f}.plave{--k:#5b4a9a}.hol{--k:#7a2413}.misc{--k:#2c1808}
+.d h3{flex:none;display:flex;justify-content:space-between;align-items:baseline;height:40px;margin:0;padding:3px 8px 4px;font-size:17px;line-height:1.3;color:#f9e3a8;border-radius:6px 6px 0 0;border-bottom:3px solid #b9842f;background:linear-gradient(#57371c,#341c0b);text-shadow:0 1px 2px #000}
+.d h3 b{font-size:25px;font-weight:900;line-height:1.15}
+/* Sunday is red. Today is verdigris, also when it is a Sunday: then its words are red */
+.d.sun h3{background:linear-gradient(#b3321d,#75170c)}.d.on h3{background:linear-gradient(#2f8573,#12493f)}.d.on.sun h3{color:#ffb9a6}
+.d.on{background:linear-gradient(160deg,#d3e2c6,#b4cfae 60%,#9dbb9b) padding-box,var(--brass) border-box}
+.al{flex:none;height:37px;padding:2px 3px 0;border-bottom:1px solid var(--line);overflow:hidden}.al .e{position:static;height:34px;display:flex;align-items:center;padding-top:0}.al .e b{white-space:normal;font-size:14.5px;line-height:1.1}
+.bd{position:relative;flex:1}.bd>div{position:absolute;top:9px;bottom:10px;left:3px;right:3px}
+/* a dotted line at each hour */
+.hr{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(74,40,10,.55) 2px,transparent 2px) 0 0/6px 1px}
+.ax h3{padding:3px 0 4px;justify-content:center;font-size:15px;align-items:center}.ax i{position:absolute;right:3px;margin-top:-9px;font-style:normal;font-size:14px;line-height:18px;font-weight:700;letter-spacing:-.3px}
+.e{position:absolute;left:0;right:0;overflow:hidden;border:1px solid rgba(90,54,16,.75);border-left:5px solid var(--k);border-radius:5px;padding:0 2px 0 5px;background:var(--b);line-height:1.15}
+.e b{display:block;font-size:16.5px;line-height:17px;white-space:nowrap;letter-spacing:-.2px}.e.l b{white-space:normal}.e small{display:block;font-size:13px;line-height:13px;letter-spacing:-.3px;color:var(--ink);opacity:.85;white-space:nowrap}
+.e.in small.y{display:none}.e.s b{font-size:14px;line-height:14px;letter-spacing:-.4px}.e.in{left:22px;box-shadow:0 1px 4px rgba(60,30,5,.6)}
+.e.now{box-shadow:0 0 0 2px #12493f}
+.e.big{z-index:5;height:auto!important;min-height:64px;padding:4px 3px 6px 6px;background:#fff8df;box-shadow:0 4px 12px rgba(40,20,0,.7)}.e.big b{white-space:normal;font-size:19px;line-height:1.15}.e.big small{font-size:15px;line-height:1.3;white-space:normal;word-break:keep-all}.e .x{display:none}.e.big .x{display:block!important}.e.big .y{display:none}
+.nl{position:absolute;z-index:4;left:-3px;right:-3px;height:2px;margin-top:-1px;background:#c3220f;pointer-events:none}.nl::before{content:"";position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:#c3220f}
+.kor{--k:#2f6b4a;--b:#d5e6c4}.cls{--k:#b4471b;--b:#f7d3b0}.work{--k:#6f665a;--b:#ddd3bf}.gym{--k:#1f6f86;--b:#c6e0e0}.read{--k:#b9842f;--b:#fbeab4}.plave{--k:#5b4a9a;--b:#dcd3ec}.hol{--k:#9a2a17;--b:#f6cdbd}.misc{--k:#2c1808;--b:#fff6d8}
 .msg{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;font-size:20px}.msg h2{font-size:30px}
 .msg form{display:flex;gap:10px}.msg input{font:700 24px/1 Menlo,monospace;width:330px;height:48px;padding:0 14px;text-align:center;color:var(--ink);background:#fff6d8;border:2px solid #7d5118;border-radius:10px;-webkit-appearance:none}
 .dots{position:fixed;left:50%;bottom:0;width:80px;margin-left:-40px;height:12px;min-height:0;display:flex;justify-content:center;align-items:center;gap:12px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}.dots i{width:7px;height:7px;border-radius:50%;background:#e6c883;opacity:.4}.dots i.on{opacity:1}
@@ -375,17 +386,36 @@ button:focus-visible{outline:3px solid #ff9d00;outline-offset:2px}button:disable
     if (drawn === id) return;
     drawn = id;
     const lo = sunday(Date.parse(plan.from)), hi = sunday(Date.parse(plan.to));
-    const btn = (k, s, l, off) => '<button type="button" data-k="' + k + '" aria-label="' + l + '"' + (off ? ' style="visibility:hidden"' : "") + ">" + s + "</button>";
-    const any = first >= lo && first <= hi;
-    const col = (d) => {
-      const k = iso(d), is = d === today, past = k < plan.from || k > plan.to;
-      const li = (plan.ev[k] || []).map(([a, b, name, cat, sub]) => '<li class="' + cat + (is && a && a <= t && t < b ? " now" : "") + '">' + "<i>" + (a ? a + "–" + b : "全日") + "</i><b>" + esc(name) + "</b>" + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</li>").join("");
-      return '<section class="g d' + (is ? " on" : "") + '"' + (is ? ' aria-current="date"' : "") + "><h3><span>週" + W[new Date(d).getUTCDay()] + "</span><b>" + new Date(d).getUTCDate() + "</b></h3><ul>" + (past ? "" : li) + "</ul></section>";
+    const arrow = (k, l, off) => '<button type="button" class="ar" data-k="' + k + '" aria-label="' + l + '"' + (off ? " disabled" : "") + '><svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (k < 0 ? "M31 13H4M14 3L4 13l10 10" : "M3 13h27M20 3l10 10-10 10") + '"/></svg></button>';
+    const any = first >= lo && first <= hi, days = [0, 1, 2, 3, 4, 5, 6].map((i) => first + i * DAY), mins = (x) => +x.slice(0, 2) * 60 + +x.slice(3);
+    const list = (d) => { const k = iso(d); return k < plan.from || k > plan.to ? [] : plan.ev[k] || []; }, all = [].concat(...days.map(list));
+    // 05:00 to 21:00, wider only if something in this week needs it. One scale for the whole week
+    const A = Math.min(300, ...all.filter((e) => e[0]).map((e) => Math.floor(mins(e[0]) / 60) * 60)), B = Math.max(1260, ...all.filter((e) => e[0]).map((e) => Math.ceil(mins(e[1]) / 60) * 60));
+    const y = (m) => ((m - A) / (B - A) * 100).toFixed(3) + "%", hours = []; for (let m = A; m <= B; m += 60) hours.push(m);
+    const strip = all.some((e) => !e[0]), lines = hours.map((m) => '<div class="hr" style="top:' + y(m) + '"></div>').join("");
+    const card = ([a, b, name, cat, sub], is, inside) => {
+      const len = a ? mins(b) - mins(a) : 0, when = a ? a + "–" + b : "全日", head = cat === "kor" && sub ? name + " " + sub.split(" ")[0] : name;
+      return '<div class="e ' + cat + (a && len < 45 ? " s" : len >= 90 ? " l" : "") + (inside ? " in" : "") + (is && a && a <= t && t < b ? " now" : "") + '"' + (a ? ' style="top:' + y(mins(a)) + ";height:calc(" + (len / (B - A) * 100).toFixed(3) + '% - 1px)"' : "") + '><small class="x">' + when + '</small><b class="y">' + esc(head) + '</b><b class="x">' + esc(name) + "</b>" + (len >= 60 ? '<small class="y">' + when + "</small>" : "") + (sub ? '<small class="' + (len >= 90 ? "" : "x") + '">' + esc(sub) + "</small>" : "") + "</div>";
     };
-    wk.innerHTML = '<div class="g hd">' + btn("-1", "◀\uFE0E", "上一週", first <= lo) + btn("1", "▶\uFE0E", "下一週", first >= hi) + "<b>" + title(first) + "</b>" + (plan.work && iso(first + 6 * DAY) > plan.work && any ? "<small>" + (new Date(plan.work).getUTCMonth() + 2) + "月起未加入工作和上課時間</small>" : "") + (step ? btn("0", "本週", "回到本週") : "") + "<time>" + t + "</time></div>" +
-      (any ? '<div class="ds">' + [0, 1, 2, 3, 4, 5, 6].map((i) => col(first + i * DAY)).join("") + "</div>" : '<div class="g msg"><h2>這週還沒有行程</h2><p>現有行程到 ' + (new Date(plan.to).getUTCMonth() + 1) + "月" + new Date(plan.to).getUTCDate() + "日為止</p></div>");
+    const col = (d) => {
+      const is = d === today, wd = new Date(d).getUTCDay(), ev = list(d), timed = ev.filter((e) => e[0]);
+      return '<section class="g d' + (is ? " on" : "") + (wd ? "" : " sun") + '"' + (is ? ' aria-current="date"' : "") + "><h3><span>週" + W[wd] + "</span><b>" + new Date(d).getUTCDate() + "</b></h3>" +
+        (strip ? '<div class="al">' + ev.filter((e) => !e[0]).map((e) => card(e, is)).join("") + "</div>" : "") +
+        '<div class="bd"><div>' + lines + timed.map((e, i) => card(e, is, timed.slice(0, i).some((p) => p[1] > e[0]))).join("") + (is && mins(t) >= A && mins(t) <= B ? '<div class="nl" style="top:' + y(mins(t)) + '"></div>' : "") + "</div></div></section>";
+    };
+    wk.innerHTML = '<div class="g hd">' + arrow(-1, "上一週", first <= lo) + "<b>" + title(first) + "</b>" + (step ? '<button type="button" data-k="0">本週</button>' : "") + (plan.work && iso(first + 6 * DAY) > plan.work && any ? "<small>" + (new Date(plan.work).getUTCMonth() + 2) + "月起未加入工作和上課時間</small>" : "") + "<time>" + t + "</time>" + arrow(1, "下一週", first >= hi) + "</div>" +
+      (any ? '<div class="ds"><section class="g d ax"><h3>時間</h3>' + (strip ? '<div class="al"></div>' : "") + '<div class="bd"><div>' + hours.map((m) => '<i style="top:' + y(m) + '">' + p2(m / 60) + ":00</i>").join("") + "</div></div></section>" + days.map(col).join("") + "</div>" : '<div class="g msg"><h2>這週還沒有行程</h2><p>現有行程到 ' + (new Date(plan.to).getUTCMonth() + 1) + "月" + new Date(plan.to).getUTCDate() + "日為止</p></div>");
   };
-  wk.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { step = +b.dataset.k ? step + +b.dataset.k : 0; draw(); } });
+  wk.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"), c = e.target.closest(".e"), was = wk.querySelector(".big");
+    if (b) { step = +b.dataset.k ? step + +b.dataset.k : 0; draw(); return; }
+    // a tap on an event opens it in place, with its time and details
+    if (was) was.classList.remove("big");
+    if (c && c !== was) {
+      c.classList.add("big");
+      const over = c.getBoundingClientRect().bottom - c.parentNode.getBoundingClientRect().bottom;
+      c.style.transform = over > 0 && !c.closest(".al") ? "translateY(" + -over / (wk.getBoundingClientRect().width / wk.offsetWidth) + "px)" : "";
+    }
+    [...wk.querySelectorAll(".e:not(.big)")].forEach((x) => x.style.transform = ""); });
 
   // dir 1: the new page comes in from the right (a swipe to the left). -1: from the left
   const go = (dir) => {
