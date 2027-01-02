@@ -261,13 +261,13 @@
    }
   ]
  },
- "at": "2027-01-02T09:17+08:00",
+ "at": "2027-01-02T09:24+08:00",
  "weather": {
-  "at": "2027-01-02T01:17:27+00:00",
+  "at": "2027-01-02T01:24:53+00:00",
   "raw": {
    "latitude": -31.95079,
    "longitude": 115.807236,
-   "generationtime_ms": 0.24271011352539062,
+   "generationtime_ms": 0.3757476806640625,
    "utc_offset_seconds": 28800,
    "timezone": "Australia/Perth",
    "timezone_abbreviation": "GMT+8",
