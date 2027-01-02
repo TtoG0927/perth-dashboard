@@ -261,13 +261,13 @@
    }
   ]
  },
- "at": "2027-01-02T12:46+08:00",
+ "at": "2027-01-02T15:53+08:00",
  "weather": {
-  "at": "2027-01-02T04:46:42+00:00",
+  "at": "2027-01-02T07:53:02+00:00",
   "raw": {
    "latitude": -31.95079,
    "longitude": 115.807236,
-   "generationtime_ms": 0.20837783813476562,
+   "generationtime_ms": 0.4010200500488281,
    "utc_offset_seconds": 28800,
    "timezone": "Australia/Perth",
    "timezone_abbreviation": "GMT+8",
@@ -280,10 +280,10 @@
     "weather_code": "wmo code"
    },
    "current": {
-    "time": "2027-01-02T12:45",
+    "time": "2027-01-02T15:45",
     "interval": 900,
-    "temperature_2m": 43.3,
-    "apparent_temperature": 43.0,
+    "temperature_2m": 32.1,
+    "apparent_temperature": 31.6,
     "weather_code": 0
    },
    "daily_units": {
@@ -315,8 +315,8 @@
      2
     ],
     "uv_index_max": [
-     9.5,
-     8.75,
+     9.45,
+     9.0,
      9.5
     ]
    }
