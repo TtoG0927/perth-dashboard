@@ -1,19 +1,19 @@
 {
  "news": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "topic": "economy",
   "items": [
    {
-    "title": "FTSE 100 equals its best annual streak ever; oil price jumps 6% as Trump ‘weighs fresh attacks on Iran’ – as…",
-    "text": "London stock market achieves record-equalling sixth annual gain in a row, after rising 10.3% in 2026 Iran ‘locked and loaded’…",
-    "source": "The Guardian",
-    "url": "https://www.theguardian.com/business/live/2026/dec/31/stock-markets-2926-ftse-100-wall-street-europe-gold-oil-bitcoin-latest-news-updates"
+    "title": "Homebuilder sentiment about the housing market has reached a 15-year low",
+    "text": "Homebuilders are feeling the most pessimistic about the housing market since the Great Recession. That includes those building…",
+    "source": "NPR",
+    "url": "https://www.npr.org/2027/01/01/nx-s1-6082812/homebuilder-sentiment-about-the-housing-market-has-reached-a-15-year-low"
    },
    {
-    "title": "Risks for economy and environment if datacentre rollout bungled, MP warns",
-    "text": "Exclusive: Toby Perkins says stakes high for growth and green transition as ministers plan increase in AI capacity Britain’s…",
-    "source": "The Guardian",
-    "url": "https://www.theguardian.com/uk-news/2027/jan/01/ai-datacentre-rollout-risk-economy-environment-mp-toby-perkins"
+    "title": "Middle East conflict could tip world closer to recession, economist warns",
+    "text": "Higher energy costs and mortgage rates are \"almost inevitable\" if the latest escalation between the US, Israel, and Iran…",
+    "source": "BBC",
+    "url": "https://www.bbc.co.uk/news/articles/cmwyywkxe011o?at_medium=RSS&at_campaign=rss"
    }
   ]
  },
@@ -261,13 +261,13 @@
    }
   ]
  },
- "at": "2027-01-02T21:45+08:00",
+ "at": "2027-01-03T00:35+08:00",
  "weather": {
-  "at": "2027-01-02T13:45:17+00:00",
+  "at": "2027-01-02T16:35:16+00:00",
   "raw": {
    "latitude": -31.95079,
    "longitude": 115.807236,
-   "generationtime_ms": 0.22113323211669922,
+   "generationtime_ms": 0.19538402557373047,
    "utc_offset_seconds": 28800,
    "timezone": "Australia/Perth",
    "timezone_abbreviation": "GMT+8",
@@ -280,10 +280,10 @@
     "weather_code": "wmo code"
    },
    "current": {
-    "time": "2027-01-02T21:45",
+    "time": "2027-01-03T00:30",
     "interval": 900,
-    "temperature_2m": 24.2,
-    "apparent_temperature": 26.0,
+    "temperature_2m": 23.0,
+    "apparent_temperature": 24.3,
     "weather_code": 3
    },
    "daily_units": {
@@ -295,28 +295,28 @@
    },
    "daily": {
     "time": [
-     "2027-01-02",
      "2027-01-03",
-     "2027-01-04"
+     "2027-01-04",
+     "2027-01-05"
     ],
     "temperature_2m_max": [
-     42.6,
      24.6,
-     25.4
+     25.4,
+     26.2
     ],
     "temperature_2m_min": [
-     23.3,
      20.8,
-     20.0
+     20.0,
+     18.4
     ],
     "precipitation_probability_max": [
-     0,
-     0,
-     2
+     2,
+     4,
+     0
     ],
     "uv_index_max": [
-     9.45,
      8.4,
+     9.5,
      9.5
     ]
    }
